@@ -8,14 +8,14 @@
 - Primary: long-term compounding of personal capital.
 - Secondary: opportunistic ~3-year positions in stocks that are undervalued against their fundamentals.
 - Tertiary: a small crypto sleeve.
-- Benchmark: Nasdaq-100 total return **[confirm]**
+- Benchmark: both Nasdaq-100 (QQQ) and S&P 500 (SPY) total return; report results against each.
 
 ## 2. Sleeves & target allocation
 | Sleeve | Target | Holding period | What belongs here |
 |---|---|---|---|
 | Core long-term | 60% | 5+ years | Profitable, FCF-positive quality compounders; broad/sector ETFs |
 | 3-year value | 25% | ~1–3 years | Mispriced vs. fundamentals with a clear catalyst; small pre-profit bets allowed (see §5) |
-| Crypto | 10% | flexible | BTC/ETH, or listed crypto proxies (e.g. MSTR) **[confirm]** |
+| Crypto | 10% | flexible | BTC/ETH and listed crypto proxies (e.g. MSTR); proxies count toward this 10% |
 | Cash | 5% | — | Dry powder |
 
 Drift rule: flag any sleeve that drifts more than ±5 points from target **[confirm]**.
@@ -23,13 +23,13 @@ Drift rule: flag any sleeve that drifts more than ±5 points from target **[conf
 ## 3. Universe (circle of competence)
 - **US-listed only.** Israeli companies only if they trade on a US exchange. No TASE-only listings.
 - **Minimum market cap:** $10B for the core sleeve, $2B for the 3-year sleeve.
-- **Liquidity:** average daily dollar volume ≥ $50M (core) / ≥ $20M (3-year) **[confirm]**
+- **Liquidity:** average daily dollar volume ≥ $50M (core) / ≥ $20M (3-year)
 - **Focus sectors** (circle of competence):
   1. Semiconductors & AI infrastructure (chips, memory, networking, neoclouds, data-center power)
   2. Software & internet (platforms, cloud, cybersecurity, SaaS)
   3. Fintech & consumer platforms (brokers, digital banks, payments, marketplaces, mobility)
 - Anything outside these sectors requires the PM's explicit OK. Agents may flag it, but not recommend it.
-- **Dual-class shares:** allowed, but always disclosed as a governance risk **[confirm]**.
+- **Dual-class shares:** allowed, but always disclosed as a governance risk.
 - **Excluded:** penny stocks (< $5), SPACs, leveraged/inverse ETFs, OTC listings, companies without
   audited annual filings.
 
@@ -43,7 +43,7 @@ Drift rule: flag any sleeve that drifts more than ±5 points from target **[conf
 | Max single stock position | 15% of portfolio (ETFs exempt) |
 | Starter position | 2–3%, add only on confirmation |
 | Pre-profit companies (negative earnings or FCF) | **3-year sleeve only, max 3% each**. Never in core |
-| Max sector exposure | 40% **[confirm]** |
+| Max sector exposure | 40% |
 | Employer stock (RSU/ESPP) | Counts toward the single-position and sector limits |
 
 - Every position needs a written **invalidation** (what proves the thesis wrong) and a **next review date**.
@@ -74,9 +74,9 @@ Known rules (the full detail is in the framework files):
 ## 8. Current holdings (no account numbers)
 | Ticker | Sleeve | Avg cost | Notes |
 |---|---|---|---|
-| AMD | 3-year **[confirm]** | ~$120 | Long-held |
-| MU | 3-year **[confirm]** | $735 | Small position; framework band "Hold, no new money" (2026-11-20) |
-| META | Core **[confirm]** | unknown | Existing holding |
+| AMD | 3-year | ~$120 | Long-held |
+| MU | 3-year | $735 | Small position; framework band "Hold, no new money" (2026-11-20) |
+| META | Core | unknown | Existing holding |
 
 Approximate weights: unknown. Add them so the agents can check the sizing and sector limits.
 

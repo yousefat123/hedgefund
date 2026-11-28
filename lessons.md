@@ -17,13 +17,11 @@
 | L8 | V7 (operating cash flow vs. net income) applies literally to lenders too. No carve-out. | PM decision, 2026-11-16 (SOFI) |
 | L9 | Disclose any material relationship between a researched company and Anthropic (which makes Claude). | FA Desk (AVGO, GOOGL) |
 | L10 | Compute indicators on the latest close; a thin pre-market print is an unreliable level and is disclosed as such. | TA Desk |
+| L11 | Negative-FCF base (e.g. BE): V3 compares the price-implied growth with the 3-year **revenue** CAGR on fiscal years, instead of FCF history. State the substitution in the report. | PM decision, 2026-11-28 |
+| L12 | Cyclicals (memory, semicap and similar): score the profitability and valuation pillars on **mid-cycle** margins and earnings power. Show peak figures alongside for reference. | PM decision, 2026-11-28 (MU) |
 
 ## Open decisions for the PM
-Carried over from the FA Desk. Until decided, agents flag the issue and apply the conservative reading.
-- **Negative-FCF-base V3 convention:** when the FCF base is negative (e.g. BE), how should "implied growth vs.
-  history" be measured? Conservative reading: treat V3 as borderline and say so.
-- **Cyclical adjustment:** score profitability and valuation pillars on **mid-cycle** margins for memory,
-  semicap and similar cyclicals (e.g. MU)? Conservative reading: show both peak and mid-cycle, and score on mid-cycle.
+_None right now._
 
 ## Observations (auto-logged)
 <!-- YYYY-MM-DD: observation, source file -->
