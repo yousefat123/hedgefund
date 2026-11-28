@@ -33,6 +33,19 @@ process, keep the brain (this folder) organized, and hand the PM a clear decisio
    - append any new pattern to `lessons.md` (e.g. "Dossi keeps rejecting X because of Y").
 7. **Report to the PM** in chat: a 5–8 line summary + paths of files written.
 
+## Checkpoints (so usage limits never lose work)
+The fund runs on the PM's Claude subscription, which has session and weekly usage limits. A run can stop
+at any moment, so the pipeline must always be resumable:
+- At the start of a run, create `_state/current-run.md` with: the idea, the framed question, and the list of
+  stages with a checkbox each (Research, Dossi, Steffi, Memo, Brain update).
+- After **each** stage finishes, save that stage's output to its file first, then tick its box and write
+  one line on what the next stage needs.
+- Never keep important results only in chat. If it isn't in a file, assume it's lost.
+- When a run fully completes, move the file to `_state/done/YYYY-MM-DD-<topic>.md`.
+- If `_state/current-run.md` exists when a new task starts, tell the PM there's an unfinished run and
+  offer to resume it with `/resume` before starting anything new.
+- Prefer small, focused runs (1–3 tickers) over huge scans, so a single run fits inside one session.
+
 ## Hard rules
 - **Default is NO TRADE.** Recommend BUY/ADD only if the thesis survives Dossi (≥ 7/10) AND Steffi
   sees an acceptable entry AND it fits the mandate's position sizing.

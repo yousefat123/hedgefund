@@ -11,8 +11,13 @@ It never trades. You execute manually.
 - **Desmond** (`.claude/agents/desmond-backtest.md`): backtests and weekly self-audit
 
 ## Setup (≈30 min)
-1. **Subscription:** use Claude Pro/Max login, not a pay-per-token API key, so there are no surprise bills.
-   If you ever use an API key, set a hard monthly spend limit and turn off auto-reload.
+1. **Use your Claude subscription, not an API key:**
+   - Make sure no `ANTHROPIC_API_KEY` environment variable is set (`echo $ANTHROPIC_API_KEY` should print nothing).
+     If it is set, Claude Code uses the key and bills API usage instead of your plan.
+   - Run `claude`, then `/login`, and choose your Claude (Pro/Max) account.
+   - Check with `/status`, which also shows how much of your limit is left.
+   - When you hit a limit: **decline** any offer to switch to API credits or extra usage, and keep
+     "usage credits / extra usage" switched off in your claude.ai settings. Then it simply stops until the limit resets.
 2. **Install Claude Code:** see https://docs.claude.com (Claude Code → Quickstart). Log in with your Claude account.
 3. **Unzip** this folder to e.g. `~/hedgefund`.
 4. **Open it in Obsidian** as a vault (Open folder as vault). That's your "corporate brain" viewer.
@@ -30,6 +35,12 @@ claude
 | `/review` | Re-checks all watchlist theses, levels and invalidations |
 | `/weekly` | Weekly memo + self-audit + earnings calendar |
 | `/journal <trade>` | Logs a trade you actually executed (or skipped) |
+| `/resume` | Continues an unfinished run (e.g. after a usage limit) |
+
+### When you hit a usage limit
+Every stage saves to a file and ticks a checkpoint in `_state/current-run.md`, so nothing is lost.
+After the limit resets, `cd ~/hedgefund && claude --continue` (or just `claude`), then run `/resume`.
+It picks up from the last finished stage. Keep runs small (1–3 tickers) so most fit in one session.
 
 Examples:
 - `/idea best entry among neocloud stocks (NBIS, CRWV) within my mandate`
