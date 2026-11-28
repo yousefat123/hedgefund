@@ -230,8 +230,47 @@ def add_mytrade(t: dict) -> dict:
 
 
 def claude_cmd() -> list[str] | None:
-    exe = shutil.which("claude") or shutil.which("claude.cmd") or shutil.which("claude.exe")
+    exe = shutil.which("claude") or shutil.which("claude.exe") or shutil.which("claude.cmd")
+    if not exe:  # native installer default locations (PATH may not be refreshed yet)
+        home = Path.home()
+        for c in (home / ".local" / "bin" / "claude.exe", home / ".local" / "bin" / "claude",
+                  home / "AppData" / "Roaming" / "npm" / "claude.cmd"):
+            if c.exists():
+                exe = str(c)
+                break
     return [exe] if exe else None
+
+
+_FLAGS: dict = {}
+
+
+def claude_flags() -> list[str]:
+    """Only pass optional flags this Claude Code version supports."""
+    if "v" not in _FLAGS:
+        _FLAGS["v"] = []
+        cmd = claude_cmd()
+        if cmd:
+            try:
+                h = subprocess.run(cmd + ["--help"], capture_output=True, text=True, timeout=30).stdout
+                if "--permission-prompts" in h:
+                    _FLAGS["v"] = ["--permission-prompts", "none"]
+            except Exception:
+                pass
+    return _FLAGS["v"]
+
+
+def diagnose() -> dict:
+    cmd = claude_cmd()
+    out = {"python": sys.version.split()[0], "repo": str(ROOT), "claude_path": cmd[0] if cmd else None,
+           "api_key_env_set": bool(os.environ.get("ANTHROPIC_API_KEY")), "git": bool(shutil.which("git"))}
+    if cmd:
+        try:
+            r = subprocess.run(cmd + ["--version"], capture_output=True, text=True, timeout=30)
+            out["claude_version"] = (r.stdout or r.stderr).strip()
+        except Exception as e:
+            out["claude_version"] = f"error: {e}"
+        out["flags"] = claude_flags()
+    return out
 
 
 TOOL_ICONS = {"Agent": "🧑‍💼", "Task": "🧑‍💼", "WebSearch": "🔎", "WebFetch": "🌐", "Read": "📖", "Write": "✍️",
@@ -265,7 +304,7 @@ def run_job(job: Job):
         job.push({"kind": "error", "text": "Claude Code CLI not found. Install it (irm https://claude.ai/install.ps1 | iex) and restart the app."})
         return finish(job)
     full = cmd + ["-p", job.prompt, "--output-format", "stream-json", "--verbose",
-                  "--permission-mode", "acceptEdits", "--permission-prompts", "none"]
+                  "--permission-mode", "acceptEdits", *claude_flags()]
     env = dict(os.environ)
     env.pop("ANTHROPIC_API_KEY", None)  # always use the subscription login, never API billing
     try:
@@ -276,6 +315,7 @@ def run_job(job: Job):
         job.push({"kind": "error", "text": f"Could not start Claude Code: {e}"})
         return finish(job)
 
+    print(f"[run {job.id}] {' '.join(full[:2])} ... (pid {job.proc.pid})", flush=True)
     agent_of: dict[str, str] = {}  # tool_use_id of an Agent call -> agent label
     for line in job.proc.stdout:
         line = line.strip()
@@ -318,6 +358,9 @@ def run_job(job: Job):
                 job.status = "error"
             job.push({"kind": "result", "text": job.result, "error": bool(ev.get("is_error"))})
     rc = job.proc.wait()
+    print(f"[run {job.id}] exited with code {rc}", flush=True)
+    if rc != 0 and not job.result:
+        job.push({"kind": "error", "text": f"Claude Code exited with code {rc}. If you see 'not logged in' above, open a terminal, run `claude`, then `/login`."})
     if job.status == "running":
         job.status = "done" if rc == 0 else ("stopped" if rc in (143, -15, 1) and job.args.get("_stopped") else "error")
     finish(job)
@@ -516,13 +559,40 @@ class Handler(BaseHTTPRequestHandler):
 
     def origin_ok(self) -> bool:
         o = self.headers.get("Origin") or self.headers.get("Referer") or ""
-        return not o or o.startswith(f"http://{HOST}:{PORT}") or o.startswith(f"http://localhost:{PORT}")
+        ok = not o or o == "null" or any(o.startswith(f"http://{h}:{PORT}") for h in (HOST, "localhost", "[::1]"))
+        if not ok:
+            print(f"rejected request from origin {o}", flush=True)
+        return ok
+
+    def handle_one_request(self):
+        try:
+            super().handle_one_request()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
 
     def do_GET(self):
+        try:
+            return self._get()
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            return self.send_json({"error": f"{type(e).__name__}: {e}"}, 500)
+
+    def do_POST(self):
+        try:
+            return self._post()
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            return self.send_json({"error": f"{type(e).__name__}: {e}"}, 500)
+
+    def _get(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
         if u.path == "/api/state":
             return self.send_json(state())
+        if u.path == "/api/diag":
+            return self.send_json(diagnose())
         if u.path == "/api/notifs":
             since = int(q.get("since", ["0"])[0])
             with NLOCK:
@@ -589,7 +659,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
-    def do_POST(self):
+    def _post(self):
         if not self.origin_ok():
             return self.send_json({"error": "bad origin"}, 403)
         u = urlparse(self.path)
@@ -602,6 +672,7 @@ class Handler(BaseHTTPRequestHandler):
             JOBS[job.id] = job
             with QLOCK:
                 QUEUE.append(job)
+            print(f"[queued {job.id}] {job.kind} {job.args}", flush=True)
             return self.send_json(job.summary())
         if u.path.startswith("/api/jobs/") and u.path.endswith("/stop"):
             job = JOBS.get(u.path.split("/")[3])
@@ -683,7 +754,9 @@ def main():
     notify("info", "👋 Fund app started", "Auto-sync and price refresh are on. Change them in Setup.")
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
     url = f"http://{HOST}:{PORT}"
-    print(f"Hedge Fund app running at {url}  (Ctrl+C to stop)")
+    print(f"Hedge Fund app running at {url}  (Ctrl+C to stop). Keep this window open.")
+    d = diagnose()
+    print(f"Claude Code: {d.get('claude_path') or 'NOT FOUND'} {d.get('claude_version', '')}")
     if "--no-browser" not in sys.argv:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:

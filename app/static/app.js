@@ -5,9 +5,26 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const F = (v, d = 2) => Charts.fmt(v, d);
 const pct = (v, d = 1) => (v == null || isNaN(v) ? "—" : `${v > 0 ? "+" : ""}${Number(v).toFixed(d)}%`);
 const cls = (v) => (v == null ? "" : v >= 0 ? "up" : "down");
+let offline = false;
+function setOffline(v) {
+  if (v === offline) return; offline = v;
+  let b = $("#offline"); if (!b) { b = document.createElement("div"); b.id = "offline"; b.className = "offline"; document.body.appendChild(b); }
+  b.innerHTML = location.protocol === "file:"
+    ? "⚠️ You opened the HTML file directly. Start the app with <b>start.bat</b> and use <b>http://127.0.0.1:8765</b>."
+    : "⚠️ Can't reach the app server. Start <b>start.bat</b> and keep its black window open, then refresh.";
+  b.classList.toggle("hidden", !v);
+}
+async function call(u, opt) {
+  try {
+    const r = await fetch(u, opt); setOffline(false);
+    const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+    if (!r.ok && !j.error) j.error = `HTTP ${r.status}`;
+    return j;
+  } catch (e) { setOffline(true); throw e; }
+}
 const api = {
-  get: (u) => fetch(u).then((r) => r.json()),
-  post: (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) }).then((r) => r.json()),
+  get: (u) => call(u),
+  post: (u, b) => call(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) }),
 };
 let S = null; // last state
 let lastNotif = 0, unread = 0, editing = false;
@@ -72,6 +89,7 @@ function closeModal() { $("#modal").classList.add("hidden"); }
 /* ---------------- data ---------------- */
 async function refresh() {
   try { S = await api.get("/api/state"); } catch (e) { return; }
+  if (S.error) { toast("bad", "Server error", S.error); return; }
   const running = S.jobs.find((j) => j.status === "running");
   const queued = S.jobs.filter((j) => j.status === "queued").length;
   const pill = $("#runner-pill");
@@ -178,18 +196,25 @@ function runForm(kind, preset = {}) {
     <div class="muted xs">Runs headless with Claude Code on your subscription. One run at a time; others queue. Default is NO TRADE. Long only.</div>
     <div class="row" style="justify-content:flex-end"><button onclick="closeModal()">Cancel</button><button class="primary" id="f-go">▶ Run</button></div></div>`);
   setTimeout(() => ($("#f-ticker") || $("#f-focus"))?.focus(), 50);
-  $("#f-go").onclick = async () => {
+  const go = async () => {
     const args = { ticker: $("#f-ticker")?.value.trim().toUpperCase(), intent: $("#f-intent")?.value, focus: $("#f-focus")?.value.trim() };
-    if (k.f.includes("ticker") && !args.ticker) return toast("warn", "Ticker needed");
+    if (k.f.includes("ticker") && !args.ticker) return toast("warn", "Ticker needed", "Type a ticker, e.g. AMD");
     if (kind === "ask" && !args.focus) return toast("warn", "Write an instruction");
-    const j = await startRun(kind, args); closeModal(); if (j) location.hash = `#/run/${j.id}`;
+    const btn = $("#f-go"); btn.disabled = true; btn.textContent = "Starting…";
+    const j = await startRun(kind, args);
+    btn.disabled = false; btn.textContent = "▶ Run";
+    if (j) { closeModal(); location.hash = `#/run/${j.id}`; }
   };
+  $("#f-go").onclick = go;
+  $$("#modal input").forEach((i) => (i.onkeydown = (e) => e.key === "Enter" && go()));
 }
 async function startRun(kind, args = {}) {
-  const j = await api.post("/api/run", { kind, args });
+  if (S && !S.claude_found) { toast("bad", "Claude Code not found", "Install it, open a new terminal, run `claude` once to log in, then restart the app.", "#/setup"); return null; }
+  let j;
+  try { j = await api.post("/api/run", { kind, args }); } catch (e) { toast("bad", "App server not reachable", "Start start.bat and keep its window open."); return null; }
   if (j.error) { toast("bad", "Couldn't start", j.error); return null; }
   toast("info", `▶ Started: ${KINDS[kind]?.t || kind}`, "Watch it live in the Run Center.", `#/run/${j.id}`);
-  refresh(); return j;
+  await refresh(); return j;
 }
 function quickRun() {
   openModal(`<div class="form"><div class="spread"><h2 style="margin:0">▶ Quick run</h2><button class="ghost sm" onclick="closeModal()">✕</button></div>
@@ -518,13 +543,23 @@ function vSetup(tab) {
       <label>Auto-sync results from background runs every (minutes, 0 = off)<input id="s-pull" type="number" min="0" value="${s.auto_pull_min}"></label>
       <label>Auto-refresh prices every (minutes, 0 = off; needs internet + yfinance)<input id="s-px" type="number" min="0" value="${s.auto_prices_min}"></label>
       <label class="row" style="color:var(--text-primary)"><input type="checkbox" id="s-dn" ${s.desktop_notifications ? "checked" : ""} style="width:auto"> Desktop notifications when the app is in the background</label>
-      <div class="row"><button class="primary" id="s-save">Save</button><button onclick="Notification.requestPermission().then(p=>toast('info','Notifications: '+p))">Allow browser notifications</button></div></div>
+      <div class="row"><button class="primary" id="s-save">Save</button><button id="s-diag">🩺 Test setup</button><button onclick="Notification.requestPermission().then(p=>toast('info','Notifications: '+p))">Allow browser notifications</button></div></div>
       <div class="card"><h2>Status</h2><table><tbody>
       <tr><td>Claude Code</td><td>${S.claude_found ? '<span class="tag good">found</span>' : '<span class="tag bad">not found</span>'}</td></tr>
       <tr><td>Git</td><td class="sm">${esc(S.git.branch_line)} · ${S.git.dirty} changed file(s)</td></tr>
       <tr><td>Last commit</td><td class="sm">${esc(S.git.last_commit)}</td></tr>
       <tr><td>Unfinished run</td><td>${S.unfinished_run ? '<span class="tag warn">yes</span>' : "no"}</td></tr></tbody></table>
       <p class="muted sm">Agent runs use your Claude subscription login (the app removes any ANTHROPIC_API_KEY for its runs). If you hit a usage limit, the run checkpoints; press Resume after the reset.</p></div></div>`;
+    $("#s-diag").onclick = async () => {
+      const d = await api.get("/api/diag");
+      openModal(`<div class="form"><div class="spread"><h2 style="margin:0">🩺 Setup check</h2><button class="ghost sm" onclick="closeModal()">✕</button></div><table><tbody>
+        <tr><td>Claude Code</td><td>${d.claude_path ? `<span class="tag good">found</span> <span class="mono xs">${esc(d.claude_path)}</span>` : '<span class="tag bad">not found</span>'}</td></tr>
+        <tr><td>Version</td><td class="mono sm">${esc(d.claude_version || "—")}</td></tr>
+        <tr><td>ANTHROPIC_API_KEY set</td><td>${d.api_key_env_set ? '<span class="tag warn">yes (the app ignores it for runs)</span>' : '<span class="tag good">no</span>'}</td></tr>
+        <tr><td>Git</td><td>${d.git ? '<span class="tag good">found</span>' : '<span class="tag bad">not found</span>'}</td></tr>
+        <tr><td>Python</td><td>${esc(d.python)}</td></tr><tr><td>Repo</td><td class="mono xs">${esc(d.repo)}</td></tr></tbody></table>
+        ${d.claude_path ? '<div class="muted sm">If runs fail with "not logged in": open PowerShell, run <code>claude</code>, then <code>/login</code> and pick your Claude account.</div>' : '<div class="warnbox">Install: <code>irm https://claude.ai/install.ps1 | iex</code>, close and reopen PowerShell, run <code>claude</code> once to log in, then restart start.bat.</div>'}</div>`);
+    };
     $("#s-save").onclick = async () => { await api.post("/api/settings", { auto_pull_min: +$("#s-pull").value, auto_prices_min: +$("#s-px").value, desktop_notifications: $("#s-dn").checked }); toast("good", "Settings saved"); refresh(); };
   } else if (tab === "mandate" || tab === "lessons") {
     editorInto(body, tab === "mandate" ? "mandate.md" : "lessons.md", tab === "lessons");
