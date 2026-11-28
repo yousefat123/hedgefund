@@ -1,44 +1,70 @@
-# Decision: <TICKER> — <YYYY-MM-DD>
+---
+ticker: <TICKER>
+date: YYYY-MM-DD
+intent: buy               # buy | add | review-held
+decision: NO TRADE        # BUY | ADD | WATCH-FOR-LEVEL | HOLD | TRIM | EXIT | NO TRADE
+decided_by_gate: <research | police | graphie | risk-boss | all passed>
+sleeve: 3-year            # core | 3-year | crypto
+mode: attended            # attended | unattended
+---
 
-**Decision:** BUY / ADD / WATCH-FOR-LEVEL / NO TRADE
-**Sleeve:** core / 3-year value / crypto
-**Suggested size:** <x% of portfolio> (per mandate sizing)
+# Decision: <TICKER>, YYYY-MM-DD → **<DECISION>**
 
-## Original idea
-<PM's words>
+> **In one line:** <decision + the reason that decided it, e.g. "NO TRADE: TA veto V4, price below a falling 200 SMA.">
 
-## Thesis (1 paragraph)
+## The idea
+<the PM's words, then the question as Big Boss framed it>
 
-## Scores
-| Stage | Result |
-|---|---|
-| Research conviction | low / medium / high |
-| FA score | |
-| Red team (Police) | x/10 |
-| FA vetoes | none / V#: reason |
-| Technicals (Graphie) | NO TRADE (V#) / STAND DOWN / CONDITIONAL BUY: trigger, expiry |
-| Risk Boss | APPROVE / APPROVE SMALLER / BLOCK |
+## Gates
+| # | Gate | Result | Pass? |
+|---|---|---|---|
+| 1 | Mandate fit (Research) | in / out | ✓/✗ |
+| 2 | FA composite / band / vetoes (Research) | <n> / <band> / <none or V#> | ✓/✗ |
+| 3 | Police score | <n>/10 (verified <x>/5 numbers) | ✓ if ≥ 7 |
+| 4 | Graphie verdict | NO TRADE (V#) / STAND DOWN / CONDITIONAL BUY, score <n> | ✓/✗ |
+| 5 | Risk Boss | APPROVE / APPROVE SMALLER / BLOCK (<rule>) | ✓/✗ |
 
-## Levels
-- Entry zone:
-- Invalidation / stop:
-- First target:
-- Risk/reward:
+Gates that didn't run (because an earlier gate stopped the run): mark them "—".
 
-## Top risks (from Police)
+## Thesis
+<one paragraph>
+- **Lead falsifier:**
+- **Invalidation:**
+
+## Valuation
+| Scenario | Weight | Value | vs price | 3-yr target | 5-yr target |
+|---|---|---|---|---|---|
+| Bear | | | | | |
+| Base | | | | | |
+| Bull | | | | | |
+| **Weighted** | | | | | |
+
+Reverse DCF: price implies <x>% FCF growth vs <y>% 3-yr history. Asymmetry <x:1> vs the 2:1 bar.
+
+## Trade plan (only if BUY / ADD / WATCH-FOR-LEVEL)
+| Trigger | Expiry | Stop | Target 1 | Target 2 | R:R |
+|---|---|---|---|---|---|
+
+**Size (Risk Boss):** starter <x>% → max <y>% · risk per trade <z>% of portfolio · funding: <cash / sell X>
+
+## Top risks (Police)
 1.
 2.
 3.
 
-## Invalidation: the thesis is wrong if…
+Bear case: $<p> (<-%>). Pre-mortem headline: <one line>.
 
-## Tax note
-<25% capital gains impact if this replaces an existing position>
+## Tax (only for TRIM / EXIT / switch)
+<25% capital-gains drag in $ and %, and the break-even the new position must clear>
 
-## Next review date
+## Review
+- **Next review:** YYYY-MM-DD
+- **Re-run the pipeline early if:** <condition, e.g. price hits trigger, earnings, invalidation>
 
 ## Sources
-- research/<file>.md
+- research/<file>.md (Research, Police, Graphie, Risk Boss sections)
 
 ---
 ## Execution (filled by /journal)
+| Date | Action | Size % | Price | Followed recommendation? | Note |
+|---|---|---|---|---|---|
