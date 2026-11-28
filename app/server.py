@@ -106,7 +106,7 @@ QLOCK = threading.Lock()
 NOTIFS: list[dict] = []
 NLOCK = threading.Lock()
 SETTINGS_FILE = ROOT / "_state" / "app-settings.json"
-DEFAULT_SETTINGS = {"auto_pull_min": 10, "auto_prices_min": 60, "desktop_notifications": True}
+DEFAULT_SETTINGS = {"auto_pull_min": 10, "auto_prices_min": 60, "desktop_notifications": True, "auto_push": True}
 MYTRADES = ROOT / "portfolio" / "my-trades.csv"
 MYTRADE_FIELDS = ["id", "date", "ticker", "action", "price", "size_pct", "sleeve", "decision_file", "followed", "note"]
 
@@ -379,6 +379,21 @@ def finish(job: Job):
         advance_paper()
     except Exception as e:
         job.push({"kind": "warn", "text": f"Paper update skipped: {e}"})
+    if settings().get("auto_push", True):
+        threading.Thread(target=auto_push, args=(job,), daemon=True).start()
+
+
+def auto_push(job):
+    """Save the run's results to GitHub: commit anything left, pull --rebase, push."""
+    git("add", "-A")
+    if git("status", "--porcelain"):
+        git("commit", "-m", f"fund: app {job.kind} {job.args.get('ticker', '')} {date.today().isoformat()}".replace("  ", " "))
+    git("pull", "--rebase", "--autostash", timeout=120)
+    r = run_cmd(["git", "push"], 120)
+    if r["ok"]:
+        notify("info", "⬆️ Saved to GitHub", f"Results of '{job.kind}' pushed.", "#/activity")
+    else:
+        notify("warn", "Push to GitHub failed", r["out"][-300:] + "\nUse Setup → Git & data → Save & push.", "#/setup/git")
 
 
 def worker():

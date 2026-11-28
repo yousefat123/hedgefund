@@ -633,6 +633,7 @@ function vSetup(tab) {
     body.innerHTML = `<div class="grid g2"><div class="card form"><h2>Live updates</h2>
       <label>Auto-sync results from background runs every (minutes, 0 = off)<input id="s-pull" type="number" min="0" value="${s.auto_pull_min}"></label>
       <label>Auto-refresh prices every (minutes, 0 = off; needs internet + yfinance)<input id="s-px" type="number" min="0" value="${s.auto_prices_min}"></label>
+      <label class="row" style="color:var(--text-primary)"><input type="checkbox" id="s-ap" ${s.auto_push !== false ? "checked" : ""} style="width:auto"> Push results to GitHub automatically after every run</label>
       <label class="row" style="color:var(--text-primary)"><input type="checkbox" id="s-dn" ${s.desktop_notifications ? "checked" : ""} style="width:auto"> Desktop notifications when the app is in the background</label>
       <div class="row"><button class="primary" id="s-save">Save</button><button id="s-diag">🩺 Test setup</button><button onclick="Notification.requestPermission().then(p=>toast('info','Notifications: '+p))">Allow browser notifications</button></div></div>
       <div class="card"><h2>Status</h2><table><tbody>
@@ -651,7 +652,7 @@ function vSetup(tab) {
         <tr><td>Python</td><td>${esc(d.python)}</td></tr><tr><td>Repo</td><td class="mono xs">${esc(d.repo)}</td></tr></tbody></table>
         ${d.claude_path ? '<div class="muted sm">If runs fail with "not logged in": open PowerShell, run <code>claude</code>, then <code>/login</code> and pick your Claude account.</div>' : '<div class="warnbox">Install: <code>irm https://claude.ai/install.ps1 | iex</code>, close and reopen PowerShell, run <code>claude</code> once to log in, then restart start.bat.</div>'}</div>`);
     };
-    $("#s-save").onclick = async () => { await api.post("/api/settings", { auto_pull_min: +$("#s-pull").value, auto_prices_min: +$("#s-px").value, desktop_notifications: $("#s-dn").checked }); toast("good", "Settings saved"); refresh(); };
+    $("#s-save").onclick = async () => { await api.post("/api/settings", { auto_pull_min: +$("#s-pull").value, auto_prices_min: +$("#s-px").value, desktop_notifications: $("#s-dn").checked, auto_push: $("#s-ap").checked }); toast("good", "Settings saved"); refresh(); };
   } else if (tab === "mandate" || tab === "lessons") {
     editorInto(body, tab === "mandate" ? "mandate.md" : "lessons.md", tab === "lessons");
   } else if (tab === "universe") {
