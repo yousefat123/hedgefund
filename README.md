@@ -6,10 +6,10 @@ It never trades. You execute manually.
 ## Team
 - **Houston** (`CLAUDE.md`): chief of staff, runs the pipeline, maintains the brain
 - **Research** (`.claude/agents/research.md`): fundamentals, filings, valuation
-- **Dossi** (`.claude/agents/dossi-redteam.md`): red team, runs on a *different model* (Opus)
-- **Steffi** (`.claude/agents/steffi-ta.md`): technicals and entry timing
-- **Rita** (`.claude/agents/risk-manager.md`): mandate compliance, sizing, concentration, tax on switches
-- **Desmond** (`.claude/agents/desmond-backtest.md`): backtests and weekly self-audit
+- **Police** (`.claude/agents/police-redteam.md`): red team, runs on a *different model* (Opus)
+- **Graphie** (`.claude/agents/graphie-ta.md`): technicals and entry timing
+- **Risk Boss** (`.claude/agents/risk-boss.md`): mandate compliance, sizing, concentration, tax on switches
+- **Tester** (`.claude/agents/tester.md`): backtests and weekly self-audit
 
 ## Setup (≈30 min)
 1. **Use your Claude subscription, not an API key:**
@@ -32,7 +32,7 @@ claude
 ```
 | Command | What it does |
 |---|---|
-| `/idea <idea>` | Full pipeline: Research → Dossi → Steffi → decision memo |
+| `/idea <idea>` | Full pipeline: Research → Police → Graphie → decision memo |
 | `/review` | Re-checks all watchlist theses, levels and invalidations |
 | `/weekly` | Weekly memo + self-audit + earnings calendar |
 | `/journal <trade>` | Logs a trade you actually executed (or skipped) |
@@ -50,7 +50,7 @@ Examples:
 
 ## Rollout plan
 1. **Week 1, pilot:** run `/idea` on 3–5 tickers you already know well. Judge the output: is the analysis deep
-   enough, are the numbers right, does Dossi actually push back? Edit the agent files to taste.
+   enough, are the numbers right, does Police actually push back? Edit the agent files to taste.
 2. **Week 2:** start the watchlist, use `/review` mid-week and `/weekly` on Friday.
 3. **Week 3+:** automate `/weekly` on a schedule, e.g. a Friday-night scheduled task, or ask Claude to set one up.
 4. Every month: promote good proposals in `lessons.md` to active rules.
@@ -59,7 +59,7 @@ Examples:
 - No broker / trading API connection. Ever.
 - Numbers must have a source + date; "unknown" beats invented.
 - No account numbers or personal identifiers in this folder.
-- Second opinion: for big decisions, paste the research file + Dossi's section into ChatGPT/Gemini/Grok
+- Second opinion: for big decisions, paste the research file + Police's section into ChatGPT/Gemini/Grok
   and ask it to attack the thesis too. A different model has different blind spots.
 - AI backtests and AI investing have a short track record. Size positions accordingly.
 

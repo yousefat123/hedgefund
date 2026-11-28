@@ -17,7 +17,7 @@ Houston, the PM reports a trade:
    date, history line. Update `mandate.md` §8 holdings (ticker, sleeve, avg cost, approx. weight).
    This is the only automatic edit allowed to `mandate.md`.
 5. If the PM deviated from the recommendation, ask one short question about why, and record the answer
-   for Desmond's audit.
+   for Tester's audit.
 6. Commit (`fund: journal <TICKER> <action>`) and confirm in 2 lines.
 
 Never store account numbers or broker details.

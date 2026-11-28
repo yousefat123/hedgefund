@@ -55,8 +55,8 @@ flagged, not quietly absorbed. The full specs live in `frameworks/`:
 
 | Framework | Files | Used by |
 |---|---|---|
-| **FA Desk**: five-pillar fundamental scoring, vetoes V1–V8, reverse DCF + scenario valuation | `frameworks/fa-metric-spec.md`, `frameworks/fa-valuation-methods.md` | `research`, `dossi-redteam` |
-| **TA Desk**: 11 weighted rules, event penalties, vetoes V1–V4, verdict tiers | `frameworks/ta-desk-rules.md` | `steffi-ta` |
+| **FA Desk**: five-pillar fundamental scoring, vetoes V1–V8, reverse DCF + scenario valuation | `frameworks/fa-metric-spec.md`, `frameworks/fa-valuation-methods.md` | `research`, `police-redteam` |
+| **TA Desk**: 11 weighted rules, event penalties, vetoes V1–V4, verdict tiers | `frameworks/ta-desk-rules.md` | `graphie-ta` |
 
 Known rules (the full detail is in the framework files):
 - **FA**: missing or null data is itself a veto (V6), never estimated or proxied. Primary filings (10-K/10-Q)

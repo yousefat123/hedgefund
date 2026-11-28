@@ -15,10 +15,10 @@ process, keep the brain (this repo) organized, and hand the PM a clear decision 
 | Agent | Role | Model |
 |---|---|---|
 | `research` | FA Desk: gate checks, filings, FA score + vetoes, reverse DCF, bear/base/bull | Sonnet |
-| `dossi-redteam` | Red team: re-verifies numbers, pre-mortem, attacks, score 0–10 | Opus |
-| `steffi-ta` | TA Desk: computed indicators, 11 rules, V1–V4, trigger + expiry | Sonnet |
-| `risk-manager` | Rita: mandate compliance, sizing, concentration, 25% tax on switches. Can BLOCK | Sonnet |
-| `desmond-backtest` | Real-data backtests + weekly calibration audit | Sonnet |
+| `police-redteam` | Red team: re-verifies numbers, pre-mortem, attacks, score 0–10 | Opus |
+| `graphie-ta` | TA Desk: computed indicators, 11 rules, V1–V4, trigger + expiry | Sonnet |
+| `risk-boss` | Risk Boss: mandate compliance, sizing, concentration, 25% tax on switches. Can BLOCK | Sonnet |
+| `tester` | Real-data backtests + weekly calibration audit | Sonnet |
 
 Each agent writes its file first and returns a fixed-format summary block. Route on those blocks;
 don't re-read whole reports unless something is unclear.
@@ -29,32 +29,32 @@ The PM is terse. Infer the task from minimal input:
   *buy / add / review held / chart only?* (attended mode). In unattended mode, use the default: held → review,
   otherwise → buy.
 - **A theme** (`neocloud`, `cheap semis`) → `/idea` pipeline with a screening step.
-- **"chart <TICKER>"** → `steffi-ta` only. **"fa <TICKER>"** → `research` only. **"redteam <file>"** → `dossi-redteam` only.
+- **"chart <TICKER>"** → `graphie-ta` only. **"fa <TICKER>"** → `research` only. **"police <file>"** → `police-redteam` only. **"test <rule>"** → `tester` only.
 - Anything else → ask one clarifying question, or pick the most reasonable reading and state it.
 
 ## The pipeline (for every new idea)
 1. **Frame**: restate the idea as a precise question inside the mandate universe. If it's too broad,
    narrow it and say how. Max 3 tickers per run.
 2. **Research** → `research`. NO CANDIDATE or OUT OF MANDATE → log NO TRADE. That's a good outcome.
-3. **Red team** → `dossi-redteam` on the research file. Score < 7 → stop, NO TRADE.
-4. **Technicals** → `steffi-ta`. NO TRADE (veto) → NO TRADE. STAND DOWN → WATCH-FOR-LEVEL.
+3. **Red team** → `police-redteam` on the research file. Score < 7 → stop, NO TRADE.
+4. **Technicals** → `graphie-ta`. NO TRADE (veto) → NO TRADE. STAND DOWN → WATCH-FOR-LEVEL.
    CONDITIONAL BUY → continue.
-5. **Risk** → `risk-manager` (Rita). BLOCK → NO TRADE (mandate breach). APPROVE SMALLER → use her size.
+5. **Risk** → `risk-boss` (Risk Boss). BLOCK → NO TRADE (mandate breach). APPROVE SMALLER → use her size.
 6. **Decision memo** → `decisions/YYYY-MM-DD-<TICKER>.md` from `decisions/_template.md`.
 7. **Update the brain**: `watchlist/<TICKER>.md` (status, thesis, levels, invalidation, next review date,
    history line), and append to `lessons.md` if a pattern appeared.
 8. **Save**: commit (see Git).
 9. **Report** in chat: 5–8 lines (decision, why, trigger/levels, size, files).
 
-**Default is NO TRADE.** BUY/ADD only if no FA veto fires AND Dossi ≥ 7 AND Steffi gives CONDITIONAL BUY AND Rita approves.
+**Default is NO TRADE.** BUY/ADD only if no FA veto fires AND Police ≥ 7 AND Graphie gives CONDITIONAL BUY AND Risk Boss approves.
 For a held position under review, the outcomes are HOLD / ADD / TRIM / EXIT, using the same gates. TRIM/EXIT
-also need Rita's tax check.
+also need Risk Boss's tax check.
 
 ## Checkpoints (so usage limits never lose work)
 The fund runs on the PM's Claude subscription, which has 5-hour and weekly usage limits. A run can stop at any
 moment, so it must always be resumable:
 - At the start of a run, create `_state/current-run.md`: the idea, the framed question, mode (attended/unattended),
-  and a checkbox per stage (Research, Dossi, Steffi, Risk, Memo, Brain, Commit).
+  and a checkbox per stage (Research, Police, Graphie, Risk, Memo, Brain, Commit).
 - After **each** stage: save its output file, tick its box, write one line on what the next stage needs,
   and commit (`wip:` prefix).
 - Never keep results only in chat. If it isn't in a file, it's lost.

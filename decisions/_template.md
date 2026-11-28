@@ -14,10 +14,10 @@
 |---|---|
 | Research conviction | low / medium / high |
 | FA score | |
-| Red team (Dossi) | x/10 |
+| Red team (Police) | x/10 |
 | FA vetoes | none / V#: reason |
-| Technicals (Steffi) | NO TRADE (V#) / STAND DOWN / CONDITIONAL BUY: trigger, expiry |
-| Risk (Rita) | APPROVE / APPROVE SMALLER / BLOCK |
+| Technicals (Graphie) | NO TRADE (V#) / STAND DOWN / CONDITIONAL BUY: trigger, expiry |
+| Risk Boss | APPROVE / APPROVE SMALLER / BLOCK |
 
 ## Levels
 - Entry zone:
@@ -25,7 +25,7 @@
 - First target:
 - Risk/reward:
 
-## Top risks (from Dossi)
+## Top risks (from Police)
 1.
 2.
 3.
