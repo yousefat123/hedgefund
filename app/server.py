@@ -426,7 +426,8 @@ def load_past_jobs():
 
 # ---------------------------------------------------------------- state for the GUI
 HOLDINGS = ROOT / "portfolio" / "holdings.csv"
-HOLD_FIELDS = ["ticker", "lot", "shares", "sellable", "avg_cost", "sleeve", "last_price", "last_price_date", "note"]
+HOLD_FIELDS = ["ticker", "name", "lot", "shares", "sellable", "avg_cost", "sleeve", "currency", "value_usd", "value_date",
+               "last_price", "last_price_date", "note"]
 
 
 def read_lots() -> list[dict]:
@@ -448,6 +449,11 @@ def read_lots() -> list[dict]:
             r["price"] = {"close": hint_p, "date": hint_d, "chg_pct": None, "hint": True}
         else:
             r["price"] = px
+        # value: live from shares x price when shares are known; else the saved value (funds, wallet, cash)
+        if r["shares"] and r["price"]:
+            r["value"], r["value_live"] = round(r["shares"] * r["price"]["close"], 2), not r["price"].get("hint")
+        else:
+            r["value"], r["value_live"] = fl.to_float(r.get("value_usd")), False
     return rows
 
 
@@ -471,12 +477,15 @@ def parse_holdings() -> list[dict]:
     for r in read_lots():
         h = out.setdefault(r["ticker"], {"ticker": r["ticker"], "sleeve": r.get("sleeve", ""), "shares": 0.0,
                                          "sellable_shares": 0.0, "cost_sum": 0.0, "cost_sh": 0.0, "price": r.get("price")})
+        if r["ticker"] == "CASH":
+            continue
         h["shares"] += r["shares"]
         if r["sellable"]:
             h["sellable_shares"] += r["shares"]
         if r["avg_cost"]:
             h["cost_sum"] += r["avg_cost"] * r["shares"]
             h["cost_sh"] += r["shares"]
+    out.pop("CASH", None)
     for h in out.values():
         h["avg_cost"] = round(h["cost_sum"] / h["cost_sh"], 4) if h["cost_sh"] else None
     return list(out.values())

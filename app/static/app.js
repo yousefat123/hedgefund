@@ -56,7 +56,7 @@ let PF = loadPF();
 const savePF = () => localStorage.setItem("pf", JSON.stringify(PF));
 /* Portfolio math on the lots, honoring the filter: excluded tickers out; unvested RSUs only if toggled on. */
 function portfolio() {
-  const lots = (S.lots || []).map((l) => ({ ...l, px: l.price?.close ?? null, value: l.price?.close != null ? l.price.close * l.shares : null }));
+  const lots = (S.lots || []).map((l) => ({ ...l, px: l.price?.close ?? null, value: l.value ?? (l.price?.close != null && l.shares ? l.price.close * l.shares : null) }));
   const counted = lots.filter((l) => !PF.excluded.includes(l.ticker) && (l.sellable || PF.unvested));
   const total = counted.reduce((a, l) => a + (l.value || 0), 0);
   const byT = {};
@@ -128,6 +128,9 @@ async function refresh() {
   const [page] = route();
   const sig = S.jobs.map((j) => j.id + j.status).join("|") + (page === "run" ? "" : S.activity[0]?.hash);
   const live = ["", "portfolio", "watchlist", "decisions", "paper", "trades", "activity", "scan"].includes(page);
+  const ae = document.activeElement, typing = ae && ["INPUT", "TEXTAREA", "SELECT"].includes(ae.tagName);
+  const dialog = !$("#modal").classList.contains("hidden");
+  if (typing || dialog) { refresh.sig = refresh.sig; return; }
   if (!editing && (live || (sig !== refresh.sig && page !== "file" && page !== "setup") || !refresh.done)) render();
   refresh.sig = sig; refresh.done = true;
 }
@@ -135,7 +138,8 @@ setInterval(refresh, 20000);
 setInterval(pollNotifs, 4000);
 
 /* ---------------- router ---------------- */
-window.addEventListener("hashchange", () => { editing = false; if (streamES) { streamES.close(); streamES = null; } render(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); $("#drawer").classList.add("hidden"); } });
+window.addEventListener("hashchange", () => { editing = false; closeModal(); if (streamES) { streamES.close(); streamES = null; } render(); });
 function route() { const h = location.hash.replace(/^#\/?/, ""); const [p, ...rest] = h.split("/"); return [p || "", rest.join("/")]; }
 function render() {
   if (!S) return;
@@ -233,7 +237,7 @@ function runForm(kind, preset = {}) {
     if (j) { closeModal(); location.hash = `#/run/${j.id}`; }
   };
   $("#f-go").onclick = go;
-  $$("#modal input").forEach((i) => (i.onkeydown = (e) => e.key === "Enter" && go()));
+  $$("#modal input").forEach((i) => i.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }));
 }
 async function startRun(kind, args = {}) {
   if (S && !S.claude_found) { toast("bad", "Claude Code not found", "Install it, open a new terminal, run `claude` once to log in, then restart the app.", "#/setup"); return null; }
@@ -525,6 +529,7 @@ window.logTrade = (pre = {}) => {
 };
 
 const SLEEVE_TARGET = { core: 60, "3-year": 25, crypto: 10, cash: 5 };
+const SLEEVE_NAME = { employer: "employer (AMZN)", bonds: "bonds" };
 function vPortfolio(mode) {
   const P = portfolio(), allT = [...new Set((S.lots || []).map((l) => l.ticker))];
   const top = P.tickers[0], over = P.tickers.filter((t) => t.w > 15 && t.sleeve !== "employer");
@@ -535,7 +540,7 @@ function vPortfolio(mode) {
     <div class="row"><button class="sm" id="pf-amzn">${PF.excluded.includes("AMZN") ? "＋ Include employer stock (AMZN)" : "− Exclude employer stock (AMZN)"}</button>
     ${hasUnvested ? `<label class="row" style="color:var(--text-primary);font-size:13px"><input type="checkbox" id="pf-unv" ${PF.unvested ? "checked" : ""} style="width:auto"> Include unvested RSUs</label>` : ""}
     <button class="sm ghost" id="pf-reset">Reset</button><button class="sm" onclick="location.hash='#/portfolio/edit'">✏️ Edit holdings</button></div></div>
-    <div class="chips" style="margin-top:10px">${allT.map((t) => `<span class="chip" data-t="${t}" style="cursor:pointer;padding-right:10px;${PF.excluded.includes(t) ? "opacity:.45;text-decoration:line-through" : ""}">${PF.excluded.includes(t) ? "○" : "●"} ${t}</span>`).join("")}</div></div>
+    <div class="chips" style="margin-top:10px">${allT.map((t) => `<span class="chip" data-t="${t}" style="cursor:pointer;padding-right:10px;${PF.excluded.includes(t) ? "opacity:.45;text-decoration:line-through" : ""}">${PF.excluded.includes(t) ? "○" : "●"} ${t.replace("-USD", "")}</span>`).join("")}</div></div>
   <div class="grid g4">
     <div class="card kpi"><div class="l">Value${PF.excluded.length || PF.unvested ? " (filtered)" : ""}</div><div class="v">${money(P.total)}</div><div class="s">${PF.unvested ? "incl. unvested RSUs" : "sellable only"}${PF.excluded.length ? " · excl. " + PF.excluded.join(", ") : ""}</div></div>
     <div class="card kpi"><div class="l">Last session</div><div class="v ${cls(P.day)}">${P.dayKnown ? smoney(P.day) : "—"}</div><div class="s">${P.dayKnown ? pct(P.total ? (P.day / (P.total - P.day)) * 100 : null, 2) : "needs price history (Setup → Git & data → Refresh prices)"}</div></div>
@@ -553,8 +558,8 @@ function vPortfolio(mode) {
   </div>
   <div class="card flush" style="margin-top:16px"><h2>Positions</h2><table><thead><tr><th>Ticker</th><th>Lot</th><th class="num">Shares</th><th class="num">Price</th><th class="num">Value</th><th class="num">Weight</th><th class="num">Day</th><th class="num">Avg cost</th><th class="num">P/L</th><th>Sleeve</th></tr></thead><tbody>
   ${P.lots.map((l) => { const inc = !PF.excluded.includes(l.ticker) && (l.sellable || PF.unvested); const pl = l.avg_cost && l.px ? (l.px / l.avg_cost - 1) * 100 : null;
-    return `<tr class="click" style="${inc ? "" : "opacity:.45"}" onclick="location.hash='#/ticker/${l.ticker}'"><td class="tk">${l.ticker}</td><td>${l.sellable ? esc(l.lot) : `<span class="tag warn">${esc(l.lot)}</span>`}</td><td class="num">${qty(l.shares)}</td>
-    <td class="num">${l.px != null ? F(l.px) : "—"}<div class="muted xs">${esc(l.price?.date || "")}${l.price?.hint ? " · last known" : ""}</div></td><td class="num">${money(l.value)}</td>
+    return `<tr class="click" style="${inc ? "" : "opacity:.45"}" onclick="location.hash='#/ticker/${l.ticker}'"><td><span class="tk">${l.ticker}</span><div class="muted xs">${esc(l.name || "")}</div></td><td>${l.sellable ? esc(l.lot) : `<span class="tag warn">${esc(l.lot)}</span>`}</td><td class="num">${l.shares ? qty(l.shares) : "—"}</td>
+    <td class="num">${l.px != null && l.shares ? F(l.px) : "—"}<div class="muted xs">${l.shares ? esc(l.price?.date || "") + (l.price?.hint ? " · last known" : "") : ""}</div></td><td class="num">${money(l.value)}${!l.value_live && l.value != null ? `<div class="muted xs">${l.shares ? "" : "as of " + esc(l.value_date || "?")}${l.currency === "ILS" ? " · ₪ fund" : ""}</div>` : ""}</td>
     <td class="num">${inc && P.total ? ((l.value / P.total) * 100).toFixed(1) + "%" : "—"}</td><td class="num ${cls(l.price?.chg_pct)}">${pct(l.price?.chg_pct, 2)}</td>
     <td class="num">${HIDE ? MASK : F(l.avg_cost)}</td><td class="num ${cls(pl)}">${pct(pl)}${pl != null ? `<div class="muted xs">${smoney((l.px - l.avg_cost) * l.shares)}</div>` : ""}</td><td>${esc(l.sleeve)}</td></tr>`; }).join("")}</tbody></table></div>
   <div class="muted xs" style="margin-top:10px">Prices: latest close from price data, or the last known price saved with the holding. 👁 in the top bar hides all amounts.</div>`);
@@ -570,19 +575,20 @@ function vPortfolio(mode) {
 }
 function vPortfolioEdit() {
   editing = true;
-  const rows = (S.lots || []).map((l) => ({ ticker: l.ticker, lot: l.lot, shares: l.shares, sellable: l.sellable ? "yes" : "no", avg_cost: l.avg_cost ?? "", sleeve: l.sleeve, last_price: l.last_price || "", last_price_date: l.last_price_date || "", note: l.note || "" }));
-  const sleeves = ["core", "3-year", "crypto", "employer", "unassigned"];
+  const rows = (S.lots || []).map((l) => ({ ticker: l.ticker, name: l.name || "", lot: l.lot, shares: l.shares || "", sellable: l.sellable ? "yes" : "no", avg_cost: l.avg_cost ?? "", sleeve: l.sleeve, currency: l.currency || "USD", value_usd: l.value_usd || "", value_date: l.value_date || "", last_price: l.last_price || "", last_price_date: l.last_price_date || "", note: l.note || "" }));
+  const sleeves = ["core", "3-year", "crypto", "bonds", "cash", "employer", "unassigned"];
   const paint = () => {
     setView(`<a href="#/portfolio">Portfolio</a> / Edit holdings`, `<div class="card flush"><div class="spread" style="padding:16px 18px"><div class="muted sm">One row per lot. For RSUs, put vested and unvested in separate rows and set <b>Sellable = no</b> on unvested ones. Saved to <code>portfolio/holdings.csv</code>. No account numbers.</div>
       <div class="row"><button id="pe-add">＋ Add row</button><button onclick="editing=false;location.hash='#/portfolio'">Cancel</button><button class="primary" id="pe-save">Save</button></div></div>
-      <table><thead><tr><th>Ticker</th><th>Lot</th><th>Shares</th><th>Sellable</th><th>Avg cost</th><th>Sleeve</th><th>Note</th><th></th></tr></thead><tbody>
-      ${rows.map((r, i) => `<tr data-i="${i}"><td><input data-k="ticker" value="${esc(r.ticker)}" style="width:80px;text-transform:uppercase"></td><td><input data-k="lot" value="${esc(r.lot)}" style="width:130px"></td>
+      <table><thead><tr><th>Ticker</th><th>Name</th><th>Lot</th><th>Shares</th><th>Sellable</th><th>Avg cost $</th><th>Sleeve</th><th>Value $ (if no shares)</th><th>Note</th><th></th></tr></thead><tbody>
+      ${rows.map((r, i) => `<tr data-i="${i}"><td><input data-k="ticker" value="${esc(r.ticker)}" style="width:90px;text-transform:uppercase"></td><td><input data-k="name" value="${esc(r.name)}" style="width:150px"></td><td><input data-k="lot" value="${esc(r.lot)}" style="width:110px"></td>
       <td><input data-k="shares" type="number" step="any" value="${esc(r.shares)}" style="width:100px"></td><td><select data-k="sellable"><option ${r.sellable === "yes" ? "selected" : ""}>yes</option><option ${r.sellable === "no" ? "selected" : ""}>no</option></select></td>
       <td><input data-k="avg_cost" type="number" step="any" value="${esc(r.avg_cost)}" placeholder="optional" style="width:100px"></td><td><select data-k="sleeve">${sleeves.map((x) => `<option ${r.sleeve === x ? "selected" : ""}>${x}</option>`).join("")}</select></td>
+      <td><input data-k="value_usd" type="number" step="any" value="${esc(r.value_usd)}" style="width:110px"></td>
       <td><input data-k="note" value="${esc(r.note)}"></td><td><button class="ghost sm" data-del="${i}">🗑</button></td></tr>`).join("")}</tbody></table></div>`);
     $$("tr[data-i] [data-k]").forEach((el) => (el.oninput = el.onchange = () => (rows[+el.closest("tr").dataset.i][el.dataset.k] = el.value)));
     $$("[data-del]").forEach((b) => (b.onclick = () => { rows.splice(+b.dataset.del, 1); paint(); }));
-    $("#pe-add").onclick = () => { rows.push({ ticker: "", lot: "shares", shares: "", sellable: "yes", avg_cost: "", sleeve: "unassigned", note: "" }); paint(); };
+    $("#pe-add").onclick = () => { rows.push({ ticker: "", name: "", lot: "shares", shares: "", sellable: "yes", avg_cost: "", sleeve: "unassigned", currency: "USD", value_usd: "", value_date: S.today, note: "" }); paint(); };
     $("#pe-save").onclick = async () => { const r = await api.post("/api/holdings", { rows }); if (r.ok) { editing = false; await refresh(); location.hash = "#/portfolio"; } else toast("bad", "Not saved", r.error || ""); };
   };
   paint();
