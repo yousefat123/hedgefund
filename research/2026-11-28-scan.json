@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-28", "asof": "2026-11-27 close", "screened": 61,
+  "shortlist": [
+    {"ticker": "TSM", "lens": "A", "price": 353.34, "off_high_pct": -27.5, "fpe_vs_median_pct": null,
+     "above_rising_200": false, "why": "Op margin 58%, rev +51%, fwd P/E 15.1, -27.5% off high, 200 SMA still rising", "risk": "12% below 200 SMA; semis concentration with AMD/MU; Taiwan geopolitics", "deep_dived": true},
+    {"ticker": "FTNT", "lens": "A+B", "price": 139.48, "off_high_pct": -29.2, "fpe_vs_median_pct": null,
+     "above_rising_200": true, "why": "Both lenses: -29% off high, above rising 200, op margin 33%, rev +20%; diversifies from semis", "risk": "Fwd P/E 35.8 not cheap in absolute terms; firewall refresh-cycle timing", "deep_dived": true},
+    {"ticker": "ANET", "lens": "B", "price": 174.73, "off_high_pct": -19.6, "fpe_vs_median_pct": null,
+     "above_rising_200": true, "why": "Uptrend intact, 8% pullback under 50 SMA; rev +58%, op margin 44%", "risk": "Fwd P/E 28.9; AI capex digestion", "deep_dived": false},
+    {"ticker": "VRT", "lens": "A", "price": 178.71, "off_high_pct": -53.0, "fpe_vs_median_pct": null,
+     "above_rising_200": false, "why": "-53% off high at fwd P/E 18, rev +61%, FCF yield 4.3%", "risk": "34% below a barely rising 200 SMA that may roll over (V4)", "deep_dived": false},
+    {"ticker": "QCOM", "lens": "B", "price": 179.27, "off_high_pct": -31.0, "fpe_vs_median_pct": null,
+     "above_rising_200": true, "why": "Above rising 200, on the 50 SMA; fwd P/E 14.7, FCF yield 4.7%", "risk": "Revenue -8.4% YoY: possible value trap", "deep_dived": false}
+  ]
+}
