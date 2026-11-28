@@ -3,7 +3,7 @@ description: Re-check every active thesis on the watchlist; flag broken invalida
 argument-hint: [optional ticker(s) to limit the review]
 ---
 
-Houston, run a watchlist review. Scope: $ARGUMENTS (if empty, every ticker with status HOLDING, ACTIVE or WATCH-FOR-LEVEL).
+Big Boss, run a watchlist review. Scope: $ARGUMENTS (if empty, every ticker with status HOLDING, ACTIVE or WATCH-FOR-LEVEL).
 
 1. Handle any unfinished run in `_state/` first.
 2. For each ticker, cheaply check what changed since `Last reviewed`: latest close vs. saved levels, news, filings,

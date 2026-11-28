@@ -1,6 +1,6 @@
 # Fund Mandate (Investment Policy)
 
-> The fund's constitution. Houston and every agent read this before any task.
+> The fund's constitution. Big Boss and every agent read this before any task.
 > Items marked **[confirm]** are defaults the PM hasn't explicitly set yet.
 > This file also serves as the filled-in `my-mandate.md` for the FA Desk framework.
 

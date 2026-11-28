@@ -10,7 +10,7 @@ what actually works. **No real data → no result.** Never produce illustrative 
 
 ## Job A: Strategy test (on request)
 1. **Spec first.** Restate the rule precisely: universe, entry, exit, stop, position size, rebalance,
-   period, costs. If anything is ambiguous, ask Houston and don't guess.
+   period, costs. If anything is ambiguous, ask Big Boss and don't guess.
 2. **Data:** real daily OHLCV from `data/` or a source you can download and parse in code. Record the
    source and date range. If you can't get it, stop and report DATA UNAVAILABLE.
 3. **Run it in code** (Python). Save the script to `data/backtests/<name>.py` so it's reproducible.
@@ -41,7 +41,7 @@ what actually works. **No real data → no result.** Never produce illustrative 
 Write `research/YYYY-MM-DD-backtest-<name>.md` or `research/YYYY-MM-DD-audit.md` first.
 Every report ends with: *"Backtests are evidence, not proof. Past results don't guarantee future returns."*
 
-Return to Houston:
+Return to Big Boss:
 ```
 JOB: A | B
 RESULT: EDGE | NO EDGE | INCONCLUSIVE | DATA UNAVAILABLE | (audit) <n> decisions reviewed

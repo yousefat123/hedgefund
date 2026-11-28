@@ -2,7 +2,7 @@
 description: Weekly fund memo: watchlist review, portfolio risk check, self-audit, earnings calendar, next week's focus
 ---
 
-Houston, produce the weekly fund memo:
+Big Boss, produce the weekly fund memo:
 
 1. Handle any unfinished run in `_state/` first.
 2. Run the `/review` process on the whole watchlist.

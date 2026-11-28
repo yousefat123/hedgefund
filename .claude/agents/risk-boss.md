@@ -50,7 +50,7 @@ theses whose invalidation is close.
 **Write first:** append `## Risk Boss, YYYY-MM-DD` to the research file: compliance table, sizing math, limit
 checks, concentration notes, tax/funding.
 
-Return to Houston:
+Return to Big Boss:
 ```
 RISK: APPROVE | APPROVE SMALLER | BLOCK (<rule>)
 SIZE: starter <x>% → max <y>% | risk per trade <z>% of portfolio

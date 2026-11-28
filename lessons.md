@@ -1,6 +1,6 @@
 # Lessons Learned
 
-> Houston appends patterns here after each pipeline run. Tester adds *proposals* in the weekly audit.
+> Big Boss appends patterns here after each pipeline run. Tester adds *proposals* in the weekly audit.
 > The PM promotes a proposal to an **Active rule** by moving it up. Every agent reads this file before working.
 
 ## Active rules (approved by PM)

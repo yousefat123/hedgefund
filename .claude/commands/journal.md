@@ -3,7 +3,7 @@ description: Log a trade you actually executed (or deliberately skipped) into th
 argument-hint: <e.g. "bought NBIS 2% at 92.40" or "skipped AVGO trigger">
 ---
 
-Houston, the PM reports a trade:
+Big Boss, the PM reports a trade:
 
 > $ARGUMENTS
 

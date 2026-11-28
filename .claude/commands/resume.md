@@ -2,7 +2,7 @@
 description: Resume an unfinished pipeline run (e.g. after hitting a usage limit)
 ---
 
-Houston, resume the interrupted run:
+Big Boss, resume the interrupted run:
 
 1. Read `_state/current-run.md`. If it doesn't exist, say there's nothing to resume and stop.
 2. Read the files already produced for the ticked stages. **Do not redo completed stages.**

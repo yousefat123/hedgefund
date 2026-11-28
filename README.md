@@ -4,7 +4,7 @@ An AI "fund team" that researches, red-teams and times ideas, then hands **you**
 It never trades. You execute manually.
 
 ## Team
-- **Houston** (`CLAUDE.md`): chief of staff, runs the pipeline, maintains the brain
+- **Big Boss** (`CLAUDE.md`): chief of staff, runs the pipeline, maintains the brain
 - **Research** (`.claude/agents/research.md`): fundamentals, filings, valuation
 - **Police** (`.claude/agents/police-redteam.md`): red team, runs on a *different model* (Opus)
 - **Graphie** (`.claude/agents/graphie-ta.md`): technicals and entry timing

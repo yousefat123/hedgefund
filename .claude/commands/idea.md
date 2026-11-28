@@ -3,7 +3,7 @@ description: Run the full fund pipeline on an idea, ticker or theme (Research â†
 argument-hint: <ticker, theme or question>
 ---
 
-Houston, the PM has an idea:
+Big Boss, the PM has an idea:
 
 > $ARGUMENTS
 

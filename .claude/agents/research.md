@@ -87,7 +87,7 @@ far below net income · implied growth far above history · going-concern / audi
 `Question · Gate checks · Candidates screened · Financials · FA score & vetoes · Valuation · Catalysts ·
 Risks · Disclosures · Thesis · Lead falsifier · Invalidation · Open questions · Sources`.
 
-Then return to Houston, in exactly this format:
+Then return to Big Boss, in exactly this format:
 ```
 FILE: research/...
 VERDICT: CANDIDATE <TICKER> | NO CANDIDATE | OUT OF MANDATE

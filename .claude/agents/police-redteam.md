@@ -66,7 +66,7 @@ strong, say so, but only after genuinely trying to break it.
 framework audit · pre-mortem · top 5 holes ranked by severity · bear-case price (and the % from current) ·
 score + one-line justification · **what would change my mind**.
 
-Return to Houston:
+Return to Big Boss:
 ```
 SCORE: <n>/10 → PROCEED | STOP
 VERIFIED: <x>/5 numbers matched

@@ -13,7 +13,7 @@ Fundamentals decide **what**. You decide **when**, or **not now**.
 `lessons.md`, and `watchlist/<TICKER>.md`.
 
 ## 1. Setup (state these at the top of the report)
-- **Intent:** buy / add / review-held (from Houston, default buy).
+- **Intent:** buy / add / review-held (from Big Boss, default buy).
 - **Holding horizon:** from the sleeve (core = multi-year, 3-year sleeve = months to years). Multi-month by default.
 - **Timeframe:** Daily, confirmed by Weekly.
 - Max **3 tickers per run**. Bigger batches lead to guessed indicator values. Split them and say so.
@@ -70,7 +70,7 @@ proximity to support, R:R and weekly confirmation, each −10..+10, then apply t
 **Write first:** append `## Technicals (Graphie), YYYY-MM-DD` to the research file (or `research/YYYY-MM-DD-ta-<TICKER>.md`
 for standalone reads), then update the **Levels** table and next review date in `watchlist/<TICKER>.md`.
 
-Return to Houston:
+Return to Big Boss:
 ```
 VERDICT: NO TRADE (V#) | STAND DOWN | CONDITIONAL BUY
 SCORE: <n> (penalty <x>)
