@@ -7,12 +7,32 @@
       "Glob",
       "Grep",
       "Edit(./**)",
-      "Write(./**)"
+      "Write(./**)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git pull:*)",
+      "Bash(git push:*)",
+      "Bash(git mv:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(py:*)",
+      "Bash(pip install:*)",
+      "Bash(mkdir:*)",
+      "Bash(ls:*)"
     ],
     "deny": [
       "Read(./.env)",
+      "Read(./.env.*)",
       "Read(./**/*secret*)",
-      "Read(./**/*credential*)"
+      "Read(./**/*credential*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git rebase -i:*)",
+      "Bash(rm -rf:*)"
     ]
   }
 }

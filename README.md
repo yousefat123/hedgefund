@@ -1,66 +1,82 @@
-# One-Person Hedge Fund: Claude Code starter kit
+# One-Person Hedge Fund
 
-An AI "fund team" that researches, red-teams and times ideas, then hands **you** a decision memo.
-It never trades. You execute manually.
+A team of AI agents in Claude Code that researches, red-teams, times and sizes investment ideas, then
+hands **you** a decision memo. **It never trades.** You execute every order yourself.
 
-## Team
-- **Big Boss** (`CLAUDE.md`): chief of staff, runs the pipeline, maintains the brain
-- **Research** (`.claude/agents/research.md`): fundamentals, filings, valuation
-- **Police** (`.claude/agents/police-redteam.md`): red team, runs on a *different model* (Opus)
-- **Graphie** (`.claude/agents/graphie-ta.md`): technicals and entry timing
-- **Risk Boss** (`.claude/agents/risk-boss.md`): mandate compliance, sizing, concentration, tax on switches
-- **Tester** (`.claude/agents/tester.md`): backtests and weekly self-audit
+## The team
+| Agent | File | Job |
+|---|---|---|
+| **Big Boss** | `CLAUDE.md` | You talk to him. Runs the pipeline, routes work, keeps the brain, commits to git |
+| **Research** | `.claude/agents/research.md` | FA Desk: mandate gate, filings, FA score + vetoes, reverse DCF, bear/base/bull, 3/5-yr targets |
+| **Police** | `.claude/agents/police-redteam.md` | Red team on Opus: re-verifies numbers, pre-mortem, attacks, score 0–10 (below 7 stops) |
+| **Graphie** | `.claude/agents/graphie-ta.md` | TA Desk: computed indicators, 11 rules, V1–V4, Conditional Buy with trigger + expiry |
+| **Risk Boss** | `.claude/agents/risk-boss.md` | Mandate compliance, position size, concentration, 25% tax on switches. Can block |
+| **Tester** | `.claude/agents/tester.md` | Real-data backtests + weekly audit of the fund's own calls |
 
-## Setup (≈30 min)
-1. **Use your Claude subscription, not an API key:**
-   - Make sure no `ANTHROPIC_API_KEY` environment variable is set (`echo $ANTHROPIC_API_KEY` should print nothing).
-     If it is set, Claude Code uses the key and bills API usage instead of your plan.
-   - Run `claude`, then `/login`, and choose your Claude (Pro/Max) account.
-   - Check with `/status`, which also shows how much of your limit is left.
-   - When you hit a limit: **decline** any offer to switch to API credits or extra usage, and keep
-     "usage credits / extra usage" switched off in your claude.ai settings. Then it simply stops until the limit resets.
-2. **Install Claude Code:** see https://docs.claude.com (Claude Code → Quickstart). Log in with your Claude account.
-3. **Unzip** this folder to e.g. `~/hedgefund`.
-4. **Open it in Obsidian** as a vault (Open folder as vault). That's your "corporate brain" viewer.
-5. **Fill in `mandate.md`.** This is the most important step. Paste your FA/TA scoring rules from your Claude Projects.
-6. Optional: `git init` so every change the team makes is versioned.
+**Pipeline:** Research → Police → Graphie → Risk Boss → decision memo. Any gate can stop it, and a buy needs all four.
+
+## Repo map
+| Path | What it is |
+|---|---|
+| `mandate.md` | Your investment policy: sleeves, universe, sizing, rules. **The most important file** |
+| `frameworks/` | Your FA Desk and TA Desk specs (binding). Paste them in, see `frameworks/README.md` |
+| `lessons.md` | Active rules (L1…), open decisions, observations, proposals |
+| `watchlist/` | One living note per ticker (`_template.md`) |
+| `decisions/` | One memo per decision, including NO TRADE (`_template.md`) |
+| `research/` | Dated research reports, reviews, weekly memos, backtests |
+| `data/` | Price CSVs and backtest scripts |
+| `_state/` | `current-run.md` checkpoint, `done/` finished runs, `runs/` background run logs |
+| `.claude/commands/` | The slash commands below |
+| `.claude/settings.json` | Permissions: web, files, git, python allowed; force-push and `rm -rf` blocked |
+
+## Setup (Windows)
+1. **Claude Code:** `irm https://claude.ai/install.ps1 | iex`, then reopen PowerShell.
+   Check with `claude --version`. If it asks for Git Bash, install Git for Windows.
+2. **Use your subscription, not an API key:** `echo $env:ANTHROPIC_API_KEY` must print nothing.
+   In Claude Code, run `/login` and choose your Claude (Pro/Max) account, then check with `/status`.
+3. **Python** (optional but recommended, used for indicator math and backtests): install it from python.org,
+   then `pip install pandas yfinance`.
+4. **Obsidian:** Open folder as vault → this repo folder. That's your view of the brain.
+5. **Fill in `mandate.md`** (resolve the `[confirm]` items) and **paste your framework files** into `frameworks/`.
 
 ## Daily use
-```bash
-cd ~/hedgefund
+```powershell
+cd C:\Users\youse\projects\hedgefund
+git pull
 claude
 ```
-| Command | What it does |
+| You type | What happens |
 |---|---|
-| `/idea <idea>` | Full pipeline: Research → Police → Graphie → decision memo |
-| `/review` | Re-checks all watchlist theses, levels and invalidations |
-| `/weekly` | Weekly memo + self-audit + earnings calendar |
-| `/journal <trade>` | Logs a trade you actually executed (or skipped) |
-| `/resume` | Continues an unfinished run (e.g. after a usage limit) |
+| `NVDA` | Big Boss asks: buy / add / review held / chart only? |
+| `/idea <ticker, theme or question>` | Full pipeline → decision memo |
+| `chart NVDA` | Graphie only |
+| `fa NVDA` | Research only |
+| `police research/<file>.md` | Police re-attacks an existing report |
+| `test <rule>` | Tester backtests a rule on real data |
+| `/review [tickers]` | Re-checks the watchlist; flags 🔴 invalidation · 🟢 trigger · ⏰ expiry · 🟡 news |
+| `/weekly` | Weekly memo: risk check, self-audit, earnings calendar, focus for next week |
+| `/journal bought NBIS 2% at 92.40` | Logs a real trade against its decision memo |
+| `/resume` | Continues a run that stopped (e.g. at a usage limit) |
 
-### When you hit a usage limit
-Every stage saves to a file and ticks a checkpoint in `_state/current-run.md`, so nothing is lost.
-After the limit resets, `cd ~/hedgefund && claude --continue` (or just `claude`), then run `/resume`.
-It picks up from the last finished stage. Keep runs small (1–3 tickers) so most fit in one session.
+## Usage limits
+The fund runs on your Pro/Max plan, which has 5-hour and weekly limits.
+- When you hit a limit, **decline** any offer to switch to API credits or extra usage. It just stops.
+- Every stage is checkpointed in `_state/current-run.md` and committed, so nothing is lost.
+- After the reset: `claude`, then `/resume`.
+- Keep runs small (max 3 tickers). `/review` only re-runs agents on flagged tickers.
 
-Examples:
-- `/idea best entry among neocloud stocks (NBIS, CRWV) within my mandate`
-- `/idea is AMD still a hold for my 3-year sleeve after the last earnings?`
-- `/idea find the 3 most attractive Nasdaq-100 stocks near support with forward P/E below their 5y average`
-
-## Rollout plan
-1. **Week 1, pilot:** run `/idea` on 3–5 tickers you already know well. Judge the output: is the analysis deep
-   enough, are the numbers right, does Police actually push back? Edit the agent files to taste.
-2. **Week 2:** start the watchlist, use `/review` mid-week and `/weekly` on Friday.
-3. **Week 3+:** automate `/weekly` on a schedule, e.g. a Friday-night scheduled task, or ask Claude to set one up.
-4. Every month: promote good proposals in `lessons.md` to active rules.
+## Background runs (scheduled)
+Scheduled tasks run in the cloud on this GitHub repo, so your PC can be off. Each run starts in **unattended mode**:
+no questions, resume any unfinished run first, commit + push at the end, and a ≤ 6-line summary with the most
+important flag first. Run logs go to `_state/runs/`.
+Suggested: `/review` Mon–Fri after the US close, `/weekly` on Saturday morning. Do a `git pull` before you work locally.
 
 ## Guardrails (don't remove)
-- No broker / trading API connection. Ever.
-- Numbers must have a source + date; "unknown" beats invented.
-- No account numbers or personal identifiers in this folder.
-- Second opinion: for big decisions, paste the research file + Police's section into ChatGPT/Gemini/Grok
-  and ask it to attack the thesis too. A different model has different blind spots.
-- AI backtests and AI investing have a short track record. Size positions accordingly.
+- No broker or trading-API connection. Ever.
+- Every number has a source + date; "unknown" beats a guess.
+- No account numbers or personal identifiers in this repo.
+- Unattended runs never change `mandate.md`, `frameworks/` or Active rules.
+- For big decisions, get a second opinion from a different AI model on the research + Police sections.
+- AI-assisted investing has a short track record. Size accordingly.
 
 *This is a research tool, not financial advice. You make and own every decision.*
