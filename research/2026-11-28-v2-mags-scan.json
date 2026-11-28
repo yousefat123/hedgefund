@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-28", "asof": "2026-11-27 close", "screened": 8, "focus": "MAGS (Magnificent 7 + MAGS ETF)",
+  "shortlist": [
+    {"ticker": "GOOGL", "lens": "A", "price": 274.96, "off_high_pct": -32.7, "fpe_vs_median_pct": null,
+     "above_rising_200": false, "why": "-33% off high, fwd P/E 18, rev +24.7%, op margin 33%; blocked by TA V4 (below a falling 200 SMA)", "risk": "Falling 200 SMA; FCF ~0 on AI capex; search disruption", "deep_dived": false},
+    {"ticker": "META", "lens": "A", "price": 628.96, "off_high_pct": -19.3, "fpe_vs_median_pct": null,
+     "above_rising_200": false, "why": "Held. Fwd P/E 17.7, rev +26%, op margin 38%; just short of the 20%-off test", "risk": "200 SMA rolling over; capex; ADD only via /idea", "deep_dived": false},
+    {"ticker": "MAGS", "lens": "none", "price": 66.53, "off_high_pct": -11.0, "fpe_vs_median_pct": null,
+     "above_rising_200": false, "why": "Liquid one-ticket Mag-7 basket, sitting on a flat 200 SMA", "risk": "Fund already 52% direct Mag-7 (38% AMZN) + QQQ/MGK; ETF is 1/7 AMZN", "deep_dived": false}
+  ]
+}
