@@ -1,18 +1,25 @@
 ---
-description: Re-check every active thesis on the watchlist for changes, triggered levels, and broken invalidations
+description: Re-check every active thesis on the watchlist; flag broken invalidations, hit triggers and material news
+argument-hint: [optional ticker(s) to limit the review]
 ---
 
-Houston, run a watchlist review:
+Houston, run a watchlist review. Scope: $ARGUMENTS (if empty, every ticker with status HOLDING, ACTIVE or WATCH-FOR-LEVEL).
 
-1. Read every `watchlist/*.md` with status ACTIVE, HOLDING or WATCH-FOR-LEVEL.
-2. For each ticker, check what changed since its last update: price vs. the saved levels, news, earnings,
-   guidance, analyst changes, and any competitor results that affect the thesis.
+1. Handle any unfinished run in `_state/` first.
+2. For each ticker, cheaply check what changed since `Last reviewed`: latest close vs. saved levels, news, filings,
+   earnings or guidance, and competitor results that touch the thesis. Don't deep-research unchanged names.
 3. Flag in priority order:
-   - 🔴 **Invalidation hit**: the thesis may be broken → run `dossi-redteam` on the updated facts
-   - 🟢 **Entry trigger hit**: price reached a WAIT-FOR-LEVEL zone → have `steffi-ta` re-confirm
-   - 🟡 **Material news**: thesis needs an update
-   - ⚪ No change
-4. Update each watchlist note (last-reviewed date, current price, status).
-5. Give me a table: Ticker · Status · Flag · One-line reason · Suggested action.
+   - 🔴 **Invalidation hit / thesis at risk** → run `dossi-redteam` on the updated facts. For holdings, also run
+     `risk-manager` for the HOLD / TRIM / EXIT sizing and tax view
+   - 🟢 **Entry trigger hit** (WATCH-FOR-LEVEL reached) → `steffi-ta` re-confirms with fresh data and vetoes,
+     then `risk-manager` sizes it
+   - ⏰ **Expiry passed** (a conditional buy past its expiry) → mark it EXPIRED and set a new review date
+   - 🟡 **Material news / earnings within 10 days** → update the note, no agent run unless it touches the thesis
+   - ⚪ **No change** → update price and `Last reviewed` only
+4. Update every watchlist note: price, date retrieved, status, flag, next review date, history line.
+5. Write `research/YYYY-MM-DD-review.md` with the table below, and commit
+   (`fund: review YYYY-MM-DD — <n> flags`).
+6. Reply with only the table, flagged tickers first:
 
-Keep it short. Don't re-research tickers with no material change.
+| Ticker | Status | Flag | Price vs. level | Why (1 line) | Action for PM |
+|---|---|---|---|---|---|

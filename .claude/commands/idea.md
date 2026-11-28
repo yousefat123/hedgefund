@@ -1,19 +1,23 @@
 ---
-description: Run the full fund pipeline on a new idea (Research → Dossi → Steffi → decision memo)
-argument-hint: <idea, ticker, or theme>
+description: Run the full fund pipeline on an idea, ticker or theme (Research → Dossi → Steffi → Rita → memo)
+argument-hint: <ticker, theme or question>
 ---
 
-Houston, the PM has a new idea:
+Houston, the PM has an idea:
 
 > $ARGUMENTS
 
-Run the full pipeline exactly as defined in CLAUDE.md:
-1. Read `mandate.md` and `lessons.md`. Frame the idea as a precise question within the mandate universe.
-2. Delegate to the `research` subagent.
-3. If there's a candidate, delegate the research file to the `dossi-redteam` subagent. Stop if the score is < 7.
-4. If it survives, delegate to the `steffi-ta` subagent. If she gives a CONDITIONAL BUY, delegate to
-   `risk-manager` (Rita) for sizing and mandate checks.
-5. Write the decision memo in `decisions/` from `decisions/_template.md`, update `watchlist/`, and append lessons.
-6. Give me a short summary: the decision (BUY / ADD / WATCH-FOR-LEVEL / NO TRADE), why, key levels, and file paths.
+1. Check `_state/current-run.md` first. If a run is unfinished, handle it as CLAUDE.md says.
+2. Read `mandate.md`, `frameworks/` and `lessons.md`. **Frame** the idea as a precise question inside the mandate
+   universe (max 3 tickers to deep-analyze), and state the intent: buy / add / review held.
+3. Create `_state/current-run.md` with the stage checkboxes.
+4. Run the pipeline from CLAUDE.md, checkpointing and committing after each stage:
+   `research` → `dossi-redteam` (stop if < 7) → `steffi-ta` → `risk-manager` (only on CONDITIONAL BUY).
+5. Write the decision memo from `decisions/_template.md`, update `watchlist/`, append lessons, final commit.
+6. Reply with:
+   - **Decision:** BUY / ADD / WATCH-FOR-LEVEL / HOLD / TRIM / EXIT / NO TRADE
+   - **Why:** 1–2 lines (and the veto or gate that decided it)
+   - **Trigger / levels / expiry**, and **size** if a buy
+   - **Files** written
 
-Remember: default is NO TRADE, never touch a broker, never invent numbers.
+Default is NO TRADE. Never touch a broker. Never invent numbers.
