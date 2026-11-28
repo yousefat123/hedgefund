@@ -8,10 +8,10 @@
 ## Stages
 - [x] Screen (research/2026-11-28-scan.md)
 - [x] Shortlist: TSM, FTNT, ANET, VRT, QCOM
-- [ ] Pipeline 1: TSM (Research / Police / Graphie / Risk / Memo)
+- [x] Pipeline 1: TSM → Research NO CANDIDATE (V6; weighted $326 < price $353) → NO TRADE. Memo, JSON and watchlist written.
 - [ ] Pipeline 2: FTNT (Research / Police / Graphie / Risk / Memo)
 - [ ] Brain (watchlist notes for ANET, VRT, QCOM + deep-dive names)
 - [ ] Commit
 
 ## Next
-Pipeline 1: run `research` on TSM (intent buy, 3-year or core sleeve) and write research/2026-11-28-tsm.md.
+Pipeline 2: run `research` on FTNT (intent buy) → research/2026-11-28-ftnt.md.

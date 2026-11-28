@@ -1,0 +1,33 @@
+{
+  "ticker": "TSM",
+  "date": "2026-11-28",
+  "intent": "buy",
+  "decision": "NO TRADE",
+  "decided_by_gate": "research",
+  "sleeve": "core",
+  "one_line": "Great business, wrong price: FA V6 fired and the weighted value $326 is below the $353 price (0.67:1). Re-look near $283.",
+  "price": {"value": 353.34, "asof": "2026-11-27", "kind": "close"},
+  "gates": {
+    "mandate": {"pass": true, "note": "US ADR, semis, mcap > $10B"},
+    "fa":      {"pass": false, "composite": 59, "band": "Buy on weakness", "vetoes": ["V6"]},
+    "police":  {"pass": null, "score": null, "verified": null},
+    "graphie": {"pass": null, "verdict": null, "score": null, "veto": null},
+    "risk":    {"pass": null, "verdict": null, "starter_pct": null, "max_pct": null}
+  },
+  "plan": {"trigger_type": null, "trigger": null, "trigger_text": "valuation re-look at <= $283 (not a TA trigger)",
+           "expiry": null, "stop": null, "t1": null, "t2": null, "rr": null},
+  "valuation": {
+    "weighted": 325.9, "asymmetry": 0.67, "implied_growth_pct": 16.4, "hist_growth_pct": 23.8,
+    "scenarios": [
+      {"name": "Bear", "weight": 0.25, "value": 145.0, "t3": 174.0, "t5": 187.0},
+      {"name": "Base", "weight": 0.50, "value": 332.0, "t3": 408.0, "t5": 481.0},
+      {"name": "Bull", "weight": 0.25, "value": 494.0, "t3": 611.0, "t5": 751.0}
+    ]
+  },
+  "thesis": "Dominant foundry (58% op margin, 23.8% FCF CAGR), but the price already implies 16.4% FCF growth for 10 years on mid-cycle FCF; no margin of safety.",
+  "falsifier": "Operating margin (TTM 58.0%); gross margin (3Q26 66.4%, guide 65-67%).",
+  "invalidation": "n/a (no position). Re-open if price <= ~$283 and V6 cleared.",
+  "risks": ["Taiwan geopolitics", "AI-capex cycle (FY2023 rev -4.5%, op margin 42.6%)", "Customer concentration (top-10 = 78% of revenue)"],
+  "next_review": "2027-01-15",
+  "research_file": "research/2026-11-28-tsm.md"
+}
