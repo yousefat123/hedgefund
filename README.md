@@ -8,6 +8,7 @@ It never trades. You execute manually.
 - **Research** (`.claude/agents/research.md`): fundamentals, filings, valuation
 - **Dossi** (`.claude/agents/dossi-redteam.md`): red team, runs on a *different model* (Opus)
 - **Steffi** (`.claude/agents/steffi-ta.md`): technicals and entry timing
+- **Rita** (`.claude/agents/risk-manager.md`): mandate compliance, sizing, concentration, tax on switches
 - **Desmond** (`.claude/agents/desmond-backtest.md`): backtests and weekly self-audit
 
 ## Setup (≈30 min)

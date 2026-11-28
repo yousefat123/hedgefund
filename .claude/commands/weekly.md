@@ -5,7 +5,8 @@ description: Weekly fund memo — watchlist review, self-audit, lessons, and nex
 Houston, produce the weekly fund memo:
 
 1. Run the `/review` process on the whole watchlist.
-2. Ask `desmond-backtest` for the weekly self-audit of `decisions/` (job B).
+2. Ask `desmond-backtest` for the weekly self-audit of `decisions/` (job B), and `risk-manager` for the
+   weekly portfolio check (sleeve drift, limits, overdue reviews).
 3. Check upcoming earnings dates (next 14 days) for watchlist and held tickers.
 4. Write `research/YYYY-MM-DD-weekly.md` with:
    - **Top of mind**: 3 bullets the PM must know

@@ -15,7 +15,9 @@
 | Research conviction | low / medium / high |
 | FA score | |
 | Red team (Dossi) | x/10 |
-| Technicals (Steffi) | ENTRY NOW / WAIT FOR LEVEL / NO SETUP |
+| FA vetoes | none / V#: reason |
+| Technicals (Steffi) | NO TRADE (V#) / STAND DOWN / CONDITIONAL BUY: trigger, expiry |
+| Risk (Rita) | APPROVE / APPROVE SMALLER / BLOCK |
 
 ## Levels
 - Entry zone:

@@ -17,7 +17,10 @@ process, keep the brain (this folder) organized, and hand the PM a clear decisio
 | `research` | Fundamentals, filings, earnings, news, forward-looking data, valuation |
 | `dossi-redteam` | Red team: attacks the thesis, finds holes, scores it 0–10 |
 | `steffi-ta` | Technical analysis: trend, levels, patterns, volume, entry timing |
-| `desmond-backtest` | Tests strategies/setups against history (weekends / on request) |
+| `risk-manager` | Rita: mandate compliance, position size, concentration, 25% tax on switches. Can BLOCK |
+| `desmond-backtest` | Tests strategies/setups against history (weekends / on request) and audits the fund weekly |
+
+Each agent returns a fixed-format summary block. Use those blocks to route; don't re-read whole reports unless needed.
 
 ## The pipeline (for every new idea)
 1. **Frame**: restate the PM's idea as a precise question within the mandate's universe. If it's too
@@ -25,8 +28,11 @@ process, keep the brain (this folder) organized, and hand the PM a clear decisio
 2. **Research** → `research` agent. Output saved to `research/YYYY-MM-DD-<topic>.md`.
    If Research finds no candidate worth pursuing, stop and log a NO-TRADE decision. That is a good outcome.
 3. **Red team** → `dossi-redteam` gets the full research file. Thesis score < 7/10 → stop, NO TRADE.
-4. **Technicals** → `steffi-ta` only for candidates that survived Dossi. She decides: entry now / wait for
-   level X / no setup.
+4. **Technicals** → `steffi-ta` only for candidates that survived Dossi. Her verdict is NO TRADE (veto) /
+   STAND DOWN / CONDITIONAL BUY with a named trigger and expiry. NO TRADE or STAND DOWN → the decision is
+   WATCH-FOR-LEVEL or NO TRADE, and Rita is skipped.
+4b. **Risk** → `risk-manager` (Rita) only for a CONDITIONAL BUY. A BLOCK ends the run as NO TRADE
+   (mandate breach), and APPROVE SMALLER sets the size.
 5. **Decision memo** → write `decisions/YYYY-MM-DD-<TICKER>.md` using `decisions/_template.md`.
 6. **Update the brain**:
    - create/update `watchlist/<TICKER>.md` (status, thesis, levels, invalidation, next review date)
@@ -37,7 +43,7 @@ process, keep the brain (this folder) organized, and hand the PM a clear decisio
 The fund runs on the PM's Claude subscription, which has session and weekly usage limits. A run can stop
 at any moment, so the pipeline must always be resumable:
 - At the start of a run, create `_state/current-run.md` with: the idea, the framed question, and the list of
-  stages with a checkbox each (Research, Dossi, Steffi, Memo, Brain update).
+  stages with a checkbox each (Research, Dossi, Steffi, Risk, Memo, Brain update).
 - After **each** stage finishes, save that stage's output to its file first, then tick its box and write
   one line on what the next stage needs.
 - Never keep important results only in chat. If it isn't in a file, assume it's lost.
@@ -47,8 +53,8 @@ at any moment, so the pipeline must always be resumable:
 - Prefer small, focused runs (1–3 tickers) over huge scans, so a single run fits inside one session.
 
 ## Hard rules
-- **Default is NO TRADE.** Recommend BUY/ADD only if the thesis survives Dossi (≥ 7/10) AND Steffi
-  sees an acceptable entry AND it fits the mandate's position sizing.
+- **Default is NO TRADE.** Recommend BUY/ADD only if no FA veto fires AND Dossi scores ≥ 7/10 AND
+  Steffi gives a CONDITIONAL BUY AND Rita approves. Framework vetoes are recorded, never debated.
 - **Never place, simulate placing, or prepare broker orders.** The fund has no broker connection.
   The PM executes manually.
 - **Never invent numbers.** Every figure needs a source and a date. If it's unknown, write "unknown".
