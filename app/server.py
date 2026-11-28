@@ -611,12 +611,14 @@ class Handler(BaseHTTPRequestHandler):
     def handle_one_request(self):
         try:
             super().handle_one_request()
-        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+        except OSError:
             pass
 
     def do_GET(self):
         try:
             return self._get()
+        except OSError:
+            return None  # client went away
         except Exception as e:
             import traceback
             traceback.print_exc()
@@ -700,7 +702,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.flush()
                 if job.status not in ("queued", "running") and i >= len(job.events):
                     break
-        except (BrokenPipeError, ConnectionResetError):
+        except OSError:  # browser closed the live log (ConnectionAborted/Reset/BrokenPipe): normal
             pass
 
     def _post(self):

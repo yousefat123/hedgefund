@@ -125,8 +125,8 @@ async function refresh() {
   pill.onclick = running ? () => (location.hash = `#/run/${running.id}`) : null;
   $("#sync-info").textContent = S.git.last_commit ? `Last: ${S.git.last_commit}` : "";
   // Re-render live pages; leave chart/report/editor pages alone unless a run finished.
-  const sig = S.jobs.map((j) => j.id + j.status).join("|") + S.activity[0]?.hash;
   const [page] = route();
+  const sig = S.jobs.map((j) => j.id + j.status).join("|") + (page === "run" ? "" : S.activity[0]?.hash);
   const live = ["", "portfolio", "watchlist", "decisions", "paper", "trades", "activity", "scan"].includes(page);
   if (!editing && (live || (sig !== refresh.sig && page !== "file" && page !== "setup") || !refresh.done)) render();
   refresh.sig = sig; refresh.done = true;
@@ -135,7 +135,7 @@ setInterval(refresh, 20000);
 setInterval(pollNotifs, 4000);
 
 /* ---------------- router ---------------- */
-window.addEventListener("hashchange", () => { editing = false; render(); });
+window.addEventListener("hashchange", () => { editing = false; if (streamES) { streamES.close(); streamES = null; } render(); });
 function route() { const h = location.hash.replace(/^#\/?/, ""); const [p, ...rest] = h.split("/"); return [p || "", rest.join("/")]; }
 function render() {
   if (!S) return;
