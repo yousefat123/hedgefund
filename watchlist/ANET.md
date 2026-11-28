@@ -6,22 +6,35 @@ sleeve: core
 sector: semis-ai
 flag: none
 last_reviewed: 2026-11-28
-next_review: 2026-12-12
+next_review: 2027-02-12
 next_earnings: 2027-02-09 (unconfirmed)
 ---
 
 # ANET: Arista Networks
 
-> **One line:** /scan 2026-11-28 #3 (lens B): uptrend intact (above a rising 200 SMA, slope +2.6%/m), pulling back 8% under the 50 SMA; rev +58%, op margin 44%. Risk: fwd P/E 28.9, AI-capex digestion. No deep dive yet.
+> **One line:** Quality compounder, not on sale. /idea 2026-11-28 → NO TRADE at research: FA 41 (Watchlist), no veto, weighted value $152.5 vs $174.73 (−12.7%), asymmetry 0.61:1. Valuation re-look at ≤ ~$133.
 
 ## Current scorecard
 | Gate | Result | Date | Source file |
 |---|---|---|---|
-| Mandate fit | in (screen) | 2026-11-28 | research/2026-11-28-scan.md |
-| FA / Police / Graphie / Risk | not run | | |
+| Mandate fit | in (AI networking, mcap ~$220B) | 2026-11-28 | research/2026-11-28-anet.md |
+| FA | 41 / Watchlist / no veto → NO CANDIDATE (valuation) | 2026-11-28 | research/2026-11-28-anet.md |
+| Police / Graphie / Risk | not run (stopped at research) | | |
+
+## Levels (fundamental, not TA triggers)
+| Level | Meaning |
+|---|---|
+| ≤ $133 | Qualifying price zone ($126–133) → re-run the full pipeline |
+| $152.5 | Weighted fair value (2026-11-28) |
+
+## What would change the view
+- Quarterly FCF margin back ≥ 40% for 2 quarters (Q3 2026: 30.1%; base case assumes 36%).
+- Q4 FY26 results / FY2027 outlook (~2027-02-09, unconfirmed): management's 2027 revenue path being confirmed lifts value to ~$194 (+10.8%), still short of the +15% bar.
+- Watch: purchase commitments ($11.4B), inventory ($3.2B), customer concentration (42% in two customers).
 
 ## Screen data (yfinance, 2026-11-27 close)
-Price 174.73 · −19.6% off the high · +3.3% vs the 200 SMA · −8.1% vs the 50 SMA · fwd P/E 28.9 · FCF yld 1.4% · rev +58.5%
+Price 174.73 · −19.6% off the high · +3.3% vs the 200 SMA · −8.1% vs the 50 SMA · fwd P/E 28.9 · FCF yld 1.4% (yfinance; filings give 2.25%) · rev +58.5%
 
 ## History (newest first)
+- 2026-11-28: /idea (buy) → NO TRADE at research. Weighted $152.5 vs $174.73, 0.61:1. See [[decisions/2026-11-28-ANET]], [[research/2026-11-28-anet]]
 - 2026-11-28: shortlisted by /scan (#3, lens B), not deep-dived (budget). See [[research/2026-11-28-scan]]
