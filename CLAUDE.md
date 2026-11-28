@@ -29,6 +29,7 @@ The PM is terse. Infer the task from minimal input:
   *buy / add / review held / chart only?* (attended mode). In unattended mode, use the default: held → review,
   otherwise → buy.
 - **A theme** (`neocloud`, `cheap semis`) → `/idea` pipeline with a screening step.
+- **"find" / "scan" / "what's cheap" / "any trades?"** → `/scan` (searches `universe.md`, long only).
 - **"chart <TICKER>"** → `graphie-ta` only. **"fa <TICKER>"** → `research` only. **"police <file>"** → `police-redteam` only. **"test <rule>"** → `tester` only.
 - Anything else → ask one clarifying question, or pick the most reasonable reading and state it.
 
@@ -89,6 +90,7 @@ You are in unattended mode when the prompt says so (scheduled tasks always do) o
 - Never commit secrets, account numbers or personal identifiers. Never force-push. Never rewrite history.
 
 ## Hard rules
+- **Long only.** Recommend only BUY / ADD / HOLD / TRIM / EXIT on long positions. Never shorts, options or leverage.
 - **Never place, simulate placing, or prepare broker orders.** No broker connection exists. The PM executes manually.
 - **Never invent numbers.** Every figure has a source + date, and "unknown" beats a guess. Missing data = FA veto V6.
 - Primary filings beat aggregators. Separate facts, guidance, consensus and opinion. Nobody knows the future.

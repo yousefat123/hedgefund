@@ -18,6 +18,7 @@ hands **you** a decision memo. **It never trades.** You execute every order your
 ## Repo map
 | Path | What it is |
 |---|---|
+| `universe.md` | The tickers `/scan` hunts through. Edit freely |
 | `mandate.md` | Your investment policy: sleeves, universe, sizing, rules. **The most important file** |
 | `frameworks/` | Your FA Desk and TA Desk specs (binding). Paste them in, see `frameworks/README.md` |
 | `lessons.md` | Active rules (L1…), open decisions, observations, proposals |
@@ -53,6 +54,7 @@ claude
 | `fa NVDA` | Research only |
 | `police research/<file>.md` | Police re-attacks an existing report |
 | `test <rule>` | Tester backtests a rule on real data |
+| `/scan [focus]` or "any trades?" | Hunts `universe.md` for cheap quality + buy setups (long only), deep-dives the best 1–2 |
 | `/review [tickers]` | Re-checks the watchlist; flags 🔴 invalidation · 🟢 trigger · ⏰ expiry · 🟡 news |
 | `/weekly` | Weekly memo: risk check, self-audit, earnings calendar, focus for next week |
 | `/journal bought NBIS 2% at 92.40` | Logs a real trade against its decision memo |
