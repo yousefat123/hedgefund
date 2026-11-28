@@ -1,7 +1,7 @@
 # Fund Mandate (Investment Policy)
 
 > The fund's constitution. Big Boss and every agent read this before any task.
-> Items marked **[confirm]** are defaults the PM hasn't explicitly set yet.
+> All items confirmed by the PM on 2026-11-28.
 > This file also serves as the filled-in `my-mandate.md` for the FA Desk framework.
 
 ## 1. Objective
@@ -18,7 +18,7 @@
 | Crypto | 10% | flexible | BTC/ETH and listed crypto proxies (e.g. MSTR); proxies count toward this 10% |
 | Cash | 5% | — | Dry powder |
 
-Drift rule: flag any sleeve that drifts more than ±5 points from target **[confirm]**.
+Drift rule: flag any sleeve that drifts more than ±5 points from target.
 
 ## 3. Universe (circle of competence)
 - **US-listed only.** Israeli companies only if they trade on a US exchange. No TASE-only listings.
