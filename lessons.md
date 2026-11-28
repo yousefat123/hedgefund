@@ -25,6 +25,8 @@ _None right now._
 
 ## Observations (auto-logged)
 <!-- YYYY-MM-DD: observation, source file -->
+- 2026-11-28: Both /scan deep dives (TSM, FTNT) passed the screen on "≥ 20% off high" but failed on reverse-DCF valuation (weighted value below price). A drawdown from a peak multiple is not "on sale". The screen lacks a 5-yr median fwd P/E source, so lens A leans on off-high alone. Consider a cheap pre-filter (e.g. EV/FCF or implied growth) before spending a deep dive. Source: research/2026-11-28-scan.md, research/2026-11-28-tsm.md, research/2026-11-28-ftnt.md
+- 2026-11-28: yfinance FCF yield for foreign ADRs (TSM) mixes currencies (TWD FCF / USD mcap = 56.9%). Never trust it in a screen. FTNT's yfinance FCF ($2.49B) also differed from the filings ($3.43B TTM). Source: same files
 
 ## Proposals (pending PM approval)
 <!-- YYYY-MM-DD: proposed rule, evidence, proposed by -->

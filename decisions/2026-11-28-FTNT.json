@@ -1,0 +1,33 @@
+{
+  "ticker": "FTNT",
+  "date": "2026-11-28",
+  "intent": "buy",
+  "decision": "NO TRADE",
+  "decided_by_gate": "research",
+  "sleeve": "core",
+  "one_line": "Not a value trap (beat and raise), but the weighted value $113 is 19% below the $139.48 price (0.30:1). Re-look near $98.",
+  "price": {"value": 139.48, "asof": "2026-11-27", "kind": "close"},
+  "gates": {
+    "mandate": {"pass": true, "note": "software/cyber, mcap ~$102B"},
+    "fa":      {"pass": false, "composite": 45, "band": "Buy on weakness", "vetoes": []},
+    "police":  {"pass": null, "score": null, "verified": null},
+    "graphie": {"pass": null, "verdict": null, "score": null, "veto": null},
+    "risk":    {"pass": null, "verdict": null, "starter_pct": null, "max_pct": null}
+  },
+  "plan": {"trigger_type": null, "trigger": null, "trigger_text": "valuation re-look at <= $98 (not a TA trigger)",
+           "expiry": null, "stop": null, "t1": null, "t2": null, "rr": null},
+  "valuation": {
+    "weighted": 113.1, "asymmetry": 0.30, "implied_growth_pct": 15.5, "hist_growth_pct": 14.8,
+    "scenarios": [
+      {"name": "Bear", "weight": 0.25, "value": 65.5, "t3": 83.4, "t5": 94.4},
+      {"name": "Base", "weight": 0.50, "value": 112.7, "t3": 144.3, "t5": 171.2},
+      {"name": "Bull", "weight": 0.25, "value": 161.5, "t3": 207.4, "t5": 256.5}
+    ]
+  },
+  "thesis": "The Q3 FY26 drop was an expectations reset, not a thesis break; but the price already implies 15.5% FCF growth for 10 years, in line with history.",
+  "falsifier": "Service revenue growth YoY (Q3 FY26 +12.7%); bull needs >= 15% for 2 quarters.",
+  "invalidation": "n/a (no position). Re-open at <= ~$98 or service growth >= 15%.",
+  "risks": ["Pricing-led billings quality", "Service growth lagging billings; GM pressure from memory costs", "Distributor concentration (28% of revenue)"],
+  "next_review": "2027-02-05",
+  "research_file": "research/2026-11-28-ftnt.md"
+}
