@@ -1,53 +1,87 @@
 # Fund Mandate (Investment Policy)
 
-> Fill in / edit every `<...>` before the first run. Houston reads this file before every task.
-> Tip: run your `investor-profile` skill in Claude and paste the result here.
+> The fund's constitution. Houston and every agent read this before any task.
+> Items marked **[confirm]** are defaults the PM hasn't explicitly set yet.
+> This file also serves as the filled-in `my-mandate.md` for the FA Desk framework.
 
 ## 1. Objective
 - Primary: long-term compounding of personal capital.
-- Secondary: opportunistic ~3-year positions in stocks that look undervalued.
+- Secondary: opportunistic ~3-year positions in stocks that are undervalued against their fundamentals.
 - Tertiary: a small crypto sleeve.
-- Benchmark: <S&P 500 / Nasdaq-100 total return>
+- Benchmark: Nasdaq-100 total return **[confirm]**
 
 ## 2. Sleeves & target allocation
-| Sleeve | Target % | Holding period | Notes |
+| Sleeve | Target | Holding period | What belongs here |
 |---|---|---|---|
-| Core long-term | <60%> | 5+ years | quality compounders, ETFs |
-| Value / 3-year trades | <25%> | ~1–3 years | undervalued vs. fundamentals, clear catalyst |
-| Crypto | <10%> | flexible | BTC/ETH only unless stated |
-| Cash | <5%> | — | dry powder |
+| Core long-term | 60% | 5+ years | Profitable, FCF-positive quality compounders; broad/sector ETFs |
+| 3-year value | 25% | ~1–3 years | Mispriced vs. fundamentals with a clear catalyst; small pre-profit bets allowed (see §5) |
+| Crypto | 10% | flexible | BTC/ETH, or listed crypto proxies (e.g. MSTR) **[confirm]** |
+| Cash | 5% | — | Dry powder |
 
-## 3. Universe
-- US-listed equities, market cap > <$10B> (small caps only if I explicitly ask)
-- Focus sectors: <semiconductors, AI infrastructure, software, ...>
-- Israeli/TASE stocks: <yes / no>
-- Excluded: <penny stocks, SPACs, leveraged ETFs, ...>
+Drift rule: flag any sleeve that drifts more than ±5 points from target **[confirm]**.
 
-## 4. Position sizing & risk
-- Max single position: <10%> of portfolio (core ETFs exempt)
-- Max sector exposure: <35%>
-- New position starter size: <2–3%>, add only on confirmation
-- Every position needs a written **invalidation** (what would make the thesis wrong) and a review date
-- Options: <no / covered calls only / ...>
-- Shorting: <no>
+## 3. Universe (circle of competence)
+- **US-listed only.** Israeli companies only if they trade on a US exchange. No TASE-only listings.
+- **Minimum market cap:** $10B for the core sleeve, $2B for the 3-year sleeve.
+- **Liquidity:** average daily dollar volume ≥ $50M (core) / ≥ $20M (3-year) **[confirm]**
+- **Focus sectors** (circle of competence):
+  1. Semiconductors & AI infrastructure (chips, memory, networking, neoclouds, data-center power)
+  2. Software & internet (platforms, cloud, cybersecurity, SaaS)
+  3. Fintech & consumer platforms (brokers, digital banks, payments, marketplaces, mobility)
+- Anything outside these sectors requires the PM's explicit OK. Agents may flag it, but not recommend it.
+- **Dual-class shares:** allowed, but always disclosed as a governance risk **[confirm]**.
+- **Excluded:** penny stocks (< $5), SPACs, leveraged/inverse ETFs, OTC listings, companies without
+  audited annual filings.
 
-## 5. Process preferences
-- Fundamental scoring: <paste your FA scoring rules from your FA project>
-- Technical scoring: <paste your TA scoring rules from your TA project>
-- I prefer entries at: <support / after base breakout / pullback to 50-day MA / ...>
+## 4. Instruments
+- **Shares and ETFs only.** No options, no shorting, no margin or leverage.
+- The fund never connects to or instructs a broker. The PM executes every trade manually.
 
-## 6. Tax & practical (Israel)
-- Capital gains tax: 25% on real gains. Factor it into any "sell to switch" recommendation:
-  switching must beat the tax drag.
-- Compensation is partly USD (RSUs/ESPP), so watch employer-stock concentration.
-- I execute all trades manually.
+## 5. Position sizing & risk
+| Rule | Limit |
+|---|---|
+| Max single stock position | 15% of portfolio (ETFs exempt) |
+| Starter position | 2–3%, add only on confirmation |
+| Pre-profit companies (negative earnings or FCF) | **3-year sleeve only, max 3% each**. Never in core |
+| Max sector exposure | 40% **[confirm]** |
+| Employer stock (RSU/ESPP) | Counts toward the single-position and sector limits |
 
-## 7. Current holdings (optional, no account numbers)
-| Ticker | Approx. weight | Sleeve | Entry thesis (1 line) |
+- Every position needs a written **invalidation** (what proves the thesis wrong) and a **next review date**.
+- No all-in, no averaging down without a fresh pipeline run.
+
+## 6. Binding frameworks
+The PM's existing desks are **binding, not advisory**: vetoes are recorded, not debated, and deviations are
+flagged, not quietly absorbed. The full specs live in `frameworks/`:
+
+| Framework | Files | Used by |
+|---|---|---|
+| **FA Desk**: five-pillar fundamental scoring, vetoes V1–V8, reverse DCF + scenario valuation | `frameworks/fa-metric-spec.md`, `frameworks/fa-valuation-methods.md` | `research`, `dossi-redteam` |
+| **TA Desk**: 11 weighted rules, event penalties, vetoes V1–V4, verdict tiers | `frameworks/ta-desk-rules.md` | `steffi-ta` |
+
+Known rules (the full detail is in the framework files):
+- **FA**: missing or null data is itself a veto (V6), never estimated or proxied. Primary filings (10-K/10-Q)
+  beat aggregators. A strong theme never overrides failing company-specific unit economics.
+- **TA**: Daily chart confirmed by Weekly. Vetoes: V1 R:R < 1.5 to target 1 · V2 stop too tight ·
+  V3 earnings within 3 sessions · V4 price below a falling 200 SMA on a buy. Any veto → No Trade.
+  −10 penalty when earnings fall inside the holding horizon. Tiers: No Trade → Stand Down (−29..+29) →
+  Conditional buy with a named trigger.
+
+## 7. Tax & practical (Israel)
+- 25% capital gains tax on real gains. Any "sell A to buy B" recommendation must show that B beats A
+  *after* the tax drag.
+- Compensation is partly in USD (RSUs/ESPP): watch concentration in the employer's stock.
+
+## 8. Current holdings (no account numbers)
+| Ticker | Sleeve | Avg cost | Notes |
 |---|---|---|---|
-| AMD | <x%> | <core / 3-yr> | <...> |
+| AMD | 3-year **[confirm]** | ~$120 | Long-held |
+| MU | 3-year **[confirm]** | $735 | Small position; framework band "Hold, no new money" (2026-11-20) |
+| META | Core **[confirm]** | unknown | Existing holding |
 
-## 8. Never
-- Never connect to or instruct a broker.
-- Never recommend all-in or leverage.
-- Never act on a single source.
+Approximate weights: unknown. Add them so the agents can check the sizing and sector limits.
+
+## 9. Never
+- Never connect to or instruct a broker, or prepare orders.
+- Never recommend leverage, options, shorting or all-in.
+- Never act on a single source, or on aggregator data when primary filings disagree.
+- Never estimate missing data silently. "Unknown" triggers the FA V6 veto.
