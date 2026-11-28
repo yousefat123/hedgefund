@@ -410,16 +410,61 @@ def load_past_jobs():
 
 
 # ---------------------------------------------------------------- state for the GUI
-def parse_holdings() -> list[dict]:
-    text = (ROOT / "mandate.md").read_text(encoding="utf-8")
-    sec = text.split("## 8.", 1)[-1].split("## 9.", 1)[0]
-    rows = []
-    for line in sec.splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 3 and re.fullmatch(r"[A-Z.]{1,6}", cells[0]) and cells[0] != "TICKER":
-            rows.append({"ticker": cells[0], "sleeve": cells[1], "avg_cost": fl.to_float(cells[2]),
-                         "notes": cells[3] if len(cells) > 3 else ""})
+HOLDINGS = ROOT / "portfolio" / "holdings.csv"
+HOLD_FIELDS = ["ticker", "lot", "shares", "sellable", "avg_cost", "sleeve", "last_price", "last_price_date", "note"]
+
+
+def read_lots() -> list[dict]:
+    if not HOLDINGS.exists():
+        return []
+    import csv
+    with HOLDINGS.open(encoding="utf-8") as f:
+        rows = [dict(r) for r in csv.DictReader(f) if (r.get("ticker") or "").strip()]
+    for r in rows:
+        r["ticker"] = r["ticker"].strip().upper()
+        r["shares"] = fl.to_float(r.get("shares")) or 0.0
+        r["avg_cost"] = fl.to_float(r.get("avg_cost"))
+        r["sellable"] = str(r.get("sellable", "yes")).strip().lower() not in ("no", "false", "0", "")
+        px = last_close(r["ticker"])
+        hint_p, hint_d = fl.to_float(r.get("last_price")), r.get("last_price_date") or ""
+        if px and (not hint_d or px["date"] >= hint_d):
+            r["price"] = px
+        elif hint_p:
+            r["price"] = {"close": hint_p, "date": hint_d, "chg_pct": None, "hint": True}
+        else:
+            r["price"] = px
     return rows
+
+
+def write_lots(rows: list[dict]):
+    import csv
+    HOLDINGS.parent.mkdir(parents=True, exist_ok=True)
+    with HOLDINGS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=HOLD_FIELDS)
+        w.writeheader()
+        for r in rows:
+            t = str(r.get("ticker", "")).strip().upper()
+            if not t:
+                continue
+            w.writerow({**{k: r.get(k, "") for k in HOLD_FIELDS}, "ticker": t,
+                        "sellable": "yes" if str(r.get("sellable", "yes")).lower() in ("yes", "true", "1") else "no"})
+
+
+def parse_holdings() -> list[dict]:
+    """One row per ticker (lots merged) for the parts of the app that need 'do I hold this?'."""
+    out = {}
+    for r in read_lots():
+        h = out.setdefault(r["ticker"], {"ticker": r["ticker"], "sleeve": r.get("sleeve", ""), "shares": 0.0,
+                                         "sellable_shares": 0.0, "cost_sum": 0.0, "cost_sh": 0.0, "price": r.get("price")})
+        h["shares"] += r["shares"]
+        if r["sellable"]:
+            h["sellable_shares"] += r["shares"]
+        if r["avg_cost"]:
+            h["cost_sum"] += r["avg_cost"] * r["shares"]
+            h["cost_sh"] += r["shares"]
+    for h in out.values():
+        h["avg_cost"] = round(h["cost_sum"] / h["cost_sh"], 4) if h["cost_sh"] else None
+    return list(out.values())
 
 
 def parse_universe() -> dict:
@@ -480,13 +525,12 @@ def state() -> dict:
     runs = sorted((ROOT / "_state" / "runs").glob("*.md"), reverse=True)[:10]
     reports = sorted([p for p in (ROOT / "research").glob("*.md")], reverse=True)[:40]
     holdings = parse_holdings()
-    for h in holdings:
-        h["price"] = last_close(h["ticker"])
     return {
         "today": date.today().isoformat(),
         "claude_found": bool(claude_cmd()),
         "unfinished_run": (ROOT / "_state" / "current-run.md").exists(),
         "holdings": holdings,
+        "lots": read_lots(),
         "watchlist": watch,
         "decisions": decisions,
         "scan": fl.load_json(scans[0], None) if scans else None,
@@ -701,6 +745,10 @@ class Handler(BaseHTTPRequestHandler):
                     "> Holdings and watchlist tickers are always included automatically.\n")
             body = "".join(f"\n## {g}\n{', '.join(dict.fromkeys(t.upper() for t in ts if t))}\n" for g, ts in groups.items())
             (ROOT / "universe.md").write_text(head + body, encoding="utf-8")
+            return self.send_json({"ok": True})
+        if u.path == "/api/holdings":
+            write_lots(b.get("rows", []))
+            notify("good", "💼 Portfolio saved", f"{len(b.get('rows', []))} lot(s)", "#/portfolio")
             return self.send_json({"ok": True})
         if u.path == "/api/mytrades":
             return self.send_json(add_mytrade(b))

@@ -71,14 +71,19 @@ Known rules (the full detail is in the framework files):
   *after* the tax drag.
 - Compensation is partly in USD (RSUs/ESPP): watch concentration in the employer's stock.
 
-## 8. Current holdings (no account numbers)
-| Ticker | Sleeve | Avg cost | Notes |
-|---|---|---|---|
-| AMD | 3-year | ~$120 | Long-held |
-| MU | 3-year | $735 | Small position; framework band "Hold, no new money" (2026-11-20) |
-| META | Core | unknown | Existing holding |
+## 8. Current holdings
+**Source of truth: `portfolio/holdings.csv`** (edited in the app's Portfolio page). Shares, lots, sleeves and costs live
+there. No account numbers.
 
-Approximate weights: unknown. Add them so the agents can check the sizing and sector limits.
+Rules for agents (Risk Boss especially):
+- **Employer RSUs (AMZN):** only **vested / sellable** shares count as investable money and toward sizing and limits.
+  Unvested RSUs are shown separately and never assumed sellable. Selling vested RSUs triggers the 25% tax on gains
+  (cost basis = value at vest).
+- AMZN is the employer stock and by far the largest position. Always flag this concentration, and never recommend
+  adding more AMZN.
+- Holdings with sleeve `unassigned` → ask the PM in attended mode; in unattended mode treat them as the 3-year sleeve
+  and say so.
+- Weights = value of sellable lots ÷ total sellable value, unless the PM's app filter says otherwise.
 
 ## 9. Never
 - Never connect to or instruct a broker, or prepare orders.

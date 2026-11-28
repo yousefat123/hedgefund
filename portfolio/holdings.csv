@@ -1,0 +1,13 @@
+ticker,lot,shares,sellable,avg_cost,sleeve,last_price,last_price_date,note
+AMZN,RSU vested,522,yes,,employer,254.12,2026-11-27,Employer RSUs (vested)
+AMZN,RSU unvested,301,no,,employer,254.12,2026-11-27,Employer RSUs (unvested; can't sell yet)
+TSLA,shares,70,yes,,unassigned,400.00,2026-11-27,
+META,shares,14,yes,,core,609.89,2026-11-25,
+NVDA,shares,52,yes,,unassigned,150.49,2026-11-27,
+SOFI,shares,500,yes,,unassigned,13.07,2026-11-25,
+UBER,shares,90,yes,,unassigned,66.35,2026-11-25,
+MSFT,shares,12,yes,,unassigned,489.93,2026-11-25,
+CRWV,shares,122,yes,,unassigned,42.57,2026-11-25,
+MU,shares,7,yes,735,3-year,646.95,2026-11-27,Held since Nov 2026
+BMNR,shares,163,yes,,crypto,14.42,2026-11-23,Crypto-linked equity
+MSTR,shares,22,yes,,crypto,79.96,2026-11-25,Crypto proxy; held since Nov 2026

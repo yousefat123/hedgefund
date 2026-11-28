@@ -18,9 +18,11 @@ def tracked_tickers() -> list[str]:
             t.add(p.stem.upper())
     for r in read_paper():
         t.add(r["ticker"].upper())
-    for line in (ROOT / "mandate.md").read_text(encoding="utf-8").splitlines():
-        if line.startswith("| ") and line.split("|")[1].strip().isupper() and 1 < len(line.split("|")[1].strip()) <= 5:
-            t.add(line.split("|")[1].strip())
+    hold = ROOT / "portfolio" / "holdings.csv"
+    if hold.exists():
+        import csv
+        with hold.open(encoding="utf-8") as f:
+            t.update(r["ticker"].upper() for r in csv.DictReader(f) if r.get("ticker"))
     t.discard("TICKER")
     return sorted(t)
 
