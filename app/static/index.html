@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund · Command Center</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M7 22l6-7 5 4 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo">▲</span><div><b>FUND</b><small>Command Center</small></div></div>
+    <nav id="nav">
+      <a href="#/" data-r="">◧ Dashboard</a>
+      <a href="#/run" data-r="run">▶ Run Center</a>
+      <a href="#/scan" data-r="scan">✦ Opportunities</a>
+      <a href="#/watchlist" data-r="watchlist">◉ Watchlist</a>
+      <a href="#/decisions" data-r="decisions">⚖ Decisions</a>
+      <a href="#/paper" data-r="paper">◔ Paper Fund</a>
+      <a href="#/trades" data-r="trades">✓ My Trades</a>
+      <a href="#/activity" data-r="activity">≋ Activity</a>
+      <a href="#/setup" data-r="setup">⚙ Setup</a>
+    </nav>
+    <div class="side-foot">
+      <div id="runner-pill" class="pill idle">● Idle</div>
+      <button class="ghost sm" id="sync-btn" title="Pull results from background runs">⟳ Sync</button>
+      <div class="muted xs" id="sync-info"></div>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <div id="crumb"></div>
+      <div class="top-r">
+        <span class="muted xs" id="clock"></span>
+        <button class="ghost sm" id="theme-btn" title="Light / dark">◐</button>
+        <button class="ghost sm" id="bell-btn" title="Notifications">🔔<span id="bell-n" class="badge hidden">0</span></button>
+        <button class="primary sm" id="quick-btn">▶ Quick run</button>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<div id="drawer" class="drawer hidden"><div class="drawer-h"><b>Notifications</b><button class="ghost sm" id="drawer-x">✕</button></div><div id="drawer-list"></div></div>
+<div id="toasts"></div>
+<div id="modal" class="modal hidden"><div class="modal-c" id="modal-c"></div></div>
+<script src="/charts.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

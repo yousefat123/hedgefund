@@ -41,9 +41,15 @@ The PM is terse. Infer the task from minimal input:
 4. **Technicals** → `graphie-ta`. NO TRADE (veto) → NO TRADE. STAND DOWN → WATCH-FOR-LEVEL.
    CONDITIONAL BUY → continue.
 5. **Risk** → `risk-boss` (Risk Boss). BLOCK → NO TRADE (mandate breach). APPROVE SMALLER → use her size.
-6. **Decision memo** → `decisions/YYYY-MM-DD-<TICKER>.md` from `decisions/_template.md`.
-7. **Update the brain**: `watchlist/<TICKER>.md` (status, thesis, levels, invalidation, next review date,
-   history line), and append to `lessons.md` if a pattern appeared.
+6. **Decision memo** → `decisions/YYYY-MM-DD-<TICKER>.md` from `decisions/_template.md`, **plus its JSON sidecar**
+   `decisions/YYYY-MM-DD-<TICKER>.json` (schema in `tools/SCHEMA.md`). The desktop app draws from the JSON:
+   gates, plan levels, scenarios. Unknown = `null`.
+7. **Update the brain**: `watchlist/<TICKER>.md` (frontmatter status/flag/dates + levels, invalidation, next review
+   date, history line), and append to `lessons.md` if a pattern appeared.
+   **Paper trade:** for every BUY / ADD / WATCH-FOR-LEVEL with a trigger, append a PENDING row to `paper/trades.csv`
+   (rules in `paper/README.md`; id = `YYYYMMDD-<TICKER>`, trigger_type `above` for breakouts, `below` for pullbacks).
+   **Prices:** run `python tools/fetch_prices.py <TICKER> QQQ SPY`. If it can't download, append the verified latest
+   close to `data/prices/<TICKER>.csv` by hand (date,open,high,low,close,volume), citing the source in the report.
 8. **Save**: commit (see Git).
 9. **Report** in chat: 5–8 lines (decision, why, trigger/levels, size, files).
 

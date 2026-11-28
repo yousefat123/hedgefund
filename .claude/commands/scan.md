@@ -28,7 +28,8 @@ Drop anything that fails a mandate gate, is below a **falling** 200 SMA (TA V4),
 
 ## 3. Shortlist
 Rank and keep the **top 5** with one line each: lens (A / B / both), why it's interesting, and the main risk.
-Write `research/YYYY-MM-DD-scan.md` with the screen table + shortlist. Commit.
+Write `research/YYYY-MM-DD-scan.md` with the screen table + shortlist, **and** `research/YYYY-MM-DD-scan.json`
+(schema in `tools/SCHEMA.md`, which the desktop app reads). Set `deep_dived: true` on the names you run the pipeline on. Commit.
 
 ## 4. Deep-dive the best 1–2 (usage budget)
 Run the full pipeline (`/idea` flow: Research → Police → Graphie → Risk Boss → memo) on the **top 1**, and on

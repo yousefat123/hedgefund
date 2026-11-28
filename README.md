@@ -26,9 +26,35 @@ hands **you** a decision memo. **It never trades.** You execute every order your
 | `decisions/` | One memo per decision, including NO TRADE (`_template.md`) |
 | `research/` | Dated research reports, reviews, weekly memos, backtests |
 | `data/` | Price CSVs and backtest scripts |
+| `app/` | The desktop app (server + UI). `start.bat` launches it |
+| `tools/` | Price fetcher, paper-trading engine, JSON schema for the app |
+| `paper/` | Paper portfolio ledger + rules |
+| `portfolio/` | Your real trades log (from the app) |
 | `_state/` | `current-run.md` checkpoint, `done/` finished runs, `runs/` background run logs |
 | `.claude/commands/` | The slash commands below |
 | `.claude/settings.json` | Permissions: web, files, git, python allowed; force-push and `rm -rf` blocked |
+
+## 🖥 The app (Command Center)
+**Double-click `start.bat`** (or `py app\server.py`). The app opens in your browser at http://127.0.0.1:8765.
+Everything is buttons, so no chat is needed:
+
+| Page | What you do there |
+|---|---|
+| **Dashboard** | What needs you, open buy plans with live distance to the trigger, paper fund vs. QQQ/SPY, latest scan, decisions, activity |
+| **Run Center** | Launch any job (scan, analyze, review, weekly, chart, FA, backtest, ask Big Boss, resume). Watch every agent, search and file **live**; stop a run; see run history |
+| **Opportunities** | Latest scan shortlist; one click analyzes a name |
+| **Watchlist** | Holdings with P/L, watchlist with flags; a ticker page with price chart, SMAs and plan levels |
+| **Decisions** | Each memo as a visual report: 5 gates, chart with trigger/stop/targets, bear/base/bull fan with 3/5-yr targets |
+| **Paper Fund** | The bot's track record: every recommended buy traded on paper, equity curve vs. QQQ/SPY |
+| **My Trades** | Log what you actually did ("I bought" on any plan); optionally updates the fund's brain |
+| **Activity** | Notifications, fund history (git), background run logs, reports |
+| **Setup** | Edit mandate, universe (ticker chips), lessons (approve proposals), agents, commands, frameworks; git sync; prices; app settings |
+
+**Live:** the app pulls results from background runs every 10 minutes, refreshes prices hourly, and shows toasts and
+desktop notifications for finished runs, triggers hit, stops hit, expiries and new flags. Runs use `claude -p` with
+your subscription login (the app strips any `ANTHROPIC_API_KEY`), one at a time, with the rest queued.
+
+Needs: Python 3.10+ and Claude Code. Prices need `pip install yfinance` (optional; without it, agents add closes).
 
 ## Setup (Windows)
 1. **Claude Code:** `irm https://claude.ai/install.ps1 | iex`, then reopen PowerShell.

@@ -2,3 +2,6 @@
 .obsidian/workspace*.json
 .env
 *.secret*
+__pycache__/
+_state/app-jobs/
+_state/app-settings.json
