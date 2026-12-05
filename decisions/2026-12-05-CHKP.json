@@ -1,0 +1,92 @@
+{
+ "ticker": "CHKP",
+ "date": "2026-12-05",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "Sound net-cash buyback compounder but fair value at $181.75: weighted $178.6 (-1.7%), 0.81:1. Re-look <= ~$159.",
+ "price": {
+  "value": 181.75,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "Israeli on Nasdaq, cybersecurity, mcap ~$18.5B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 29,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$159 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 178.6,
+  "asymmetry": 0.81,
+  "implied_growth_pct": 2.45,
+  "hist_growth_pct": 7.79,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 124.0,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 181.1,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 228.3,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "6.1% FCF yield, net cash, ~4.5%/yr buyback shrink; price implies ~2.5% FCF growth, i.e. fair, after a 28% rebound.",
+ "falsifier": "Revenue and calculated billings YoY still negative after Q4'26 and Q1'27.",
+ "invalidation": "n/a (no position). Re-open at <= ~$159.",
+ "risks": [
+  "Growth stall vs faster cyber peers",
+  "Op margin compression; $80M grant flatters TTM",
+  "Sector-headline momentum can reverse"
+ ],
+ "next_review": "2027-02-05",
+ "research_file": "research/2026-12-05-chkp.md"
+}

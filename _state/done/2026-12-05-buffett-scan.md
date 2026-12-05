@@ -9,10 +9,10 @@
 ## Stages
 - [x] Screen
 - [x] Shortlist
-- [ ] Pipeline 1 (CRM): Research ✓ CANDIDATE (FA 49, weighted 265.7 vs 182.88, 3.0:1) → Police + Graphie running
+- [x] Pipeline 1 (CRM): Research CANDIDATE → Police 5/10 STOP; Graphie NO TRADE (V1, V4) → NO TRADE
 - [x] Pipeline 2 (CHKP): Research → NO CANDIDATE (weighted 178.6 vs 181.75, 0.81:1) → NO TRADE
-- [ ] Brain
-- [ ] Commit
+- [x] Brain
+- [x] Commit
 
 ## Next
 CRM: Police (needs ≥7) and Graphie (recompute on latest close; V4 likely) run in parallel; then Risk Boss if both pass. CHKP: memo + watchlist.

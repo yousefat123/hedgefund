@@ -30,3 +30,11 @@ Assumption: holdings are skipped (mandate: no adding AMZN; held names are not "n
 | 3 | PYPL | 9% FCF yield, 10x fwd, heavy buybacks | 2% growth; branded checkout share loss to Apple Pay; possible value trap | Watchlist note |
 | 4 | V | The best business in the universe (66% op margin, toll road) | 25x fwd and 2.6% FCF yield: fair, not on sale. Regulatory (interchange, DOJ) | Watchlist note |
 | 5 | MA | Same as V | 28.8x fwd: richer than V | Watchlist note |
+
+## Results (deep dives)
+| Ticker | Decision | Gate | Key numbers |
+|---|---|---|---|
+| CRM | **NO TRADE** | Police 5/10 (also TA V1+V4) | Research weighted $265.7 vs $180.23 (3.0:1). Police M&A-adjusted $228 (1.96:1), 1.40:1 at 10%. Re-look ≤ ~$163 |
+| CHKP | **NO TRADE** | Research (valuation) | Weighted $178.6 vs $181.75 (0.81:1). Re-look ≤ ~$159 |
+
+PYPL, V and MA got watchlist notes (WATCH-FOR-LEVEL, screen only).

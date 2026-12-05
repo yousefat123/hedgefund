@@ -1,0 +1,92 @@
+{
+ "ticker": "CRM",
+ "date": "2026-12-05",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "police",
+ "sleeve": "core",
+ "one_line": "Cheap on cash (~0% growth priced after SBC) but Police 5/10: $10.6B post-quarter M&A missed; corrected asymmetry 1.96:1 (1.40:1 at 10%). TA V1+V4 too.",
+ "price": {
+  "value": 180.23,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "software, mcap ~$145B"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 49,
+   "band": "Buy on weakness",
+   "vetoes": []
+  },
+  "police": {
+   "pass": false,
+   "score": 5,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": false,
+   "verdict": "NO TRADE",
+   "score": -68,
+   "veto": "V1, V4"
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "watch: 2 closes > 198-200.4 on volume with flat/rising 200 SMA, or valuation re-look <= ~$163",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 265.74,
+  "asymmetry": 3.0,
+  "implied_growth_pct": 0.0,
+  "hist_growth_pct": 9.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 114.93,
+    "t3": 107.2,
+    "t5": 99.7
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 280.67,
+    "t3": 309.9,
+    "t5": 342.6
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 386.67,
+    "t3": 442.3,
+    "t5": 518.0
+   }
+  ]
+ },
+ "thesis": "77% GM franchise at ~14x FCF after SBC, price implies ~0% growth; but leverage + $10.6B new M&A leave little FCF for owners.",
+ "falsifier": "cc cRPO growth (Q4 guide ~9%); < 8% for 2 quarters invalidates.",
+ "invalidation": "n/a (no position). Re-open at <= ~$163 or FY28 guide: organic cRPO >= 10% cc, FCF growth >= 8%, M&A stopped, leverage <= 2.5x.",
+ "risks": [
+  "$10.6B post-quarter cash M&A on top of debt-funded ASR; pro forma ~3.2x net debt/EBITDA",
+  "Valuation double-counts acquired growth; composite fragile (42.9 with SBC as cost)",
+  "AI seat compression; Anthropic investee/partner/disruptor (L9)"
+ ],
+ "next_review": "2026-12-18",
+ "research_file": "research/2026-12-05-crm.md"
+}
