@@ -5,7 +5,7 @@ status: WATCH-FOR-LEVEL
 sleeve: 3-year
 sector: semis-ai
 flag: none
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-05
 next_review: 2026-12-12
 next_earnings: 2027-02-03 (unconfirmed)
 ---
@@ -24,4 +24,5 @@ next_earnings: 2027-02-03 (unconfirmed)
 Price 179.27 · −31.0% off the high · +4.7% vs the 200 SMA · +1.8% vs the 50 SMA · fwd P/E 14.7 · FCF yld 4.7% · rev −8.4%
 
 ## History (newest first)
+- 2026-12-05: weekly review: ⚪ no change. Fresh close not retrievable; last verified 179.27 (2026-11-27). Proposed as a focus deep dive for next week (Tester P1 out-of-sample test).
 - 2026-11-28: shortlisted by /scan (#5, lens B), not deep-dived (budget). See [[research/2026-11-28-scan]]

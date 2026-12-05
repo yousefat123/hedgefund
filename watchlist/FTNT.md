@@ -5,7 +5,7 @@ status: WATCH-FOR-LEVEL
 sleeve: core
 sector: software-internet
 flag: none
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-05
 next_review: 2027-02-05
 next_earnings: 2027-02-04 (unconfirmed)
 ---
@@ -42,4 +42,5 @@ Data: close 2026-11-27 = 139.48 (yfinance daily, thin half-day session). Valuati
 - 2027-02-04 (unconfirmed): Q4 FY26 earnings + FY27 guide
 
 ## History (newest first)
+- 2026-12-05: weekly review: ⚪ no change. Fresh close not retrievable; last verified 139.48 (2026-11-27) vs re-look ≤ $98.
 - 2026-11-28: /scan #2 (lens A+B). Research → NO CANDIDATE (weighted 19% below price). NO TRADE. See [[decisions/2026-11-28-FTNT]]

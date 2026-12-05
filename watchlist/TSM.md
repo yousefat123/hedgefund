@@ -5,7 +5,7 @@ status: WATCH-FOR-LEVEL
 sleeve: core
 sector: semis-ai
 flag: none
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-05
 next_review: 2027-01-15
 next_earnings: 2027-01-14 (unconfirmed)
 ---
@@ -43,4 +43,5 @@ Data: close 2026-11-27 = 353.34 (yfinance daily). Valuation level only, not a TA
 - 2027-01-14 (unconfirmed): 4Q26 earnings (guide rev $52.3–54.3B, GM 65–67%)
 
 ## History (newest first)
+- 2026-12-05: weekly review: ⚪ no change. Fresh close not retrievable; last verified 353.34 (2026-11-27) vs re-look ≤ $283. November monthly revenue 6-K due ~2026-12-10 (October +59.7% YoY per TSMC report).
 - 2026-11-28: /scan #1 (lens A). Research → NO CANDIDATE (V6, weighted below price). NO TRADE. See [[decisions/2026-11-28-TSM]]
