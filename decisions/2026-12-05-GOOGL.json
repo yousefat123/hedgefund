@@ -1,0 +1,33 @@
+{
+  "ticker": "GOOGL",
+  "date": "2026-12-05",
+  "intent": "buy",
+  "decision": "NO TRADE",
+  "decided_by_gate": "research",
+  "sleeve": "core",
+  "one_line": "Excellent business, not mispriced: weighted value $228.1 is 20.1% below the $285.39 close (0.49:1); TTM FCF collapsed to $19.7B on the capex ramp. Re-look at <= ~$198 or an FCF inflection.",
+  "price": {"value": 285.39, "asof": "2026-12-04", "kind": "close"},
+  "gates": {
+    "mandate": {"pass": true, "note": "software & internet, mcap ~$3.5T; dual-class governance risk"},
+    "fa":      {"pass": false, "composite": 3, "band": "Pass", "vetoes": []},
+    "police":  {"pass": null, "score": null, "verified": null},
+    "graphie": {"pass": null, "verdict": null, "score": null, "veto": null},
+    "risk":    {"pass": null, "verdict": null, "starter_pct": null, "max_pct": null}
+  },
+  "plan": {"trigger_type": null, "trigger": null, "trigger_text": "valuation re-look at <= ~$198 (not a TA trigger); TA V4 also applies",
+           "expiry": null, "stop": null, "t1": null, "t2": null, "rr": null},
+  "valuation": {
+    "weighted": 228.1, "asymmetry": 0.49, "implied_growth_pct": 15.7, "hist_growth_pct": 9.5,
+    "scenarios": [
+      {"name": "Bear", "weight": 0.25, "value": 100.5, "t3": 126.9, "t5": 144.0},
+      {"name": "Base", "weight": 0.50, "value": 218.0, "t3": 278.3, "t5": 337.1},
+      {"name": "Bull", "weight": 0.25, "value": 376.0, "t3": 484.6, "t5": 612.2}
+    ]
+  },
+  "thesis": "The 30% drawdown is a de-rating while FCF falls (TTM FCF $19.7B, 0.56% yield); price still implies ~16% FCF growth for 10 years vs 9.5% FCF/share history.",
+  "falsifier": "TTM FCF margin (4.2%) and capex/revenue (Q3'26 40.3%); long case needs FCF margin > 15% with revenue growth >= 20%.",
+  "invalidation": "n/a (no position). Re-open at <= ~$198, or 2 quarters positive FCF with capex/revenue < 30% and 2027 capex <= ~$260B.",
+  "risks": ["FCF trajectory: 9M26 FCF -$4.8B, 2027 capex to increase significantly (no figure)", "ROIC falling 28.0% -> 15.8%; ~55% of TTM net income is unrealized equity gains", "Dual-class governance; AI-lab concentration in the $561B cloud backlog (incl. Anthropic, L9)"],
+  "next_review": "2027-02-04",
+  "research_file": "research/2026-12-05-googl.md"
+}
