@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05", "asof": "2026-11-27 close", "screened": 55,
+  "shortlist": [
+    {"ticker": "CRM", "lens": "A", "price": 198.21, "off_high_pct": -26.3, "fpe_vs_median_pct": null, "above_rising_200": false, "why": "Buffett lens: ~11% FCF yield at 12x fwd for a sticky enterprise franchise", "risk": "AI seat compression; 200 SMA flat-to-falling (V4 knife-edge); post-earnings move unchecked", "deep_dived": true},
+    {"ticker": "CHKP", "lens": "A", "price": 168.57, "off_high_pct": -15.7, "fpe_vs_median_pct": null, "above_rising_200": false, "why": "Net cash, buybacks, 28% op margin, 15x fwd", "risk": "Revenue -1.1%, stalled growth vs cyber peers", "deep_dived": true},
+    {"ticker": "PYPL", "lens": "A", "price": 59.14, "off_high_pct": -7.5, "fpe_vs_median_pct": null, "above_rising_200": true, "why": "9% FCF yield, 10x fwd, heavy buybacks", "risk": "2% growth, branded checkout share loss; value trap", "deep_dived": false},
+    {"ticker": "V", "lens": "B", "price": 429.56, "off_high_pct": -2.9, "fpe_vs_median_pct": null, "above_rising_200": true, "why": "Widest moat in universe, 66% op margin", "risk": "Fair not cheap (25x fwd, 2.6% FCF yield); regulation", "deep_dived": false},
+    {"ticker": "MA", "lens": "B", "price": 666.96, "off_high_pct": -2.2, "fpe_vs_median_pct": null, "above_rising_200": true, "why": "Payments toll road, 60% op margin", "risk": "28.8x fwd, richer than V", "deep_dived": false}
+  ]
+}
