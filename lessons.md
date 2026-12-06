@@ -26,6 +26,8 @@
 - 2026-12-06: L12 mid-cycle for AI-structural semicap (AMAT, ASML): 5-yr average margin (used) or a rising trend? It's the main input between "−28%" and "about fair". Source: research/2026-12-06-amat.md
 - 2026-12-06: Governance sub-metric: does a disclosed but unquantified regulatory probe (FTC, DOJ, EU) score −2 ("probe") or +1 ("minor")? It swings 4–5 composite points on MA, PYPL, BKNG and NOW. Source: research/2026-12-06-bkng.md, -now.md
 - 2026-12-06: L12 window for memory (MU): FY22–26 (research, composite 49) or a full cycle like FY19–25 (Police, 28.5)? It decides HOLD vs ADD after the 12-17 print. Source: research/2026-12-06-mu.md
+- 2026-12-06: **V5 / mandate §5 pre-profit rule for AMZN** (and any capex-ramp mega-cap): "negative earnings or FCF" is met literally (TTM FCF −$42.4B) despite $104B operating income. Literal → 3-year only, ≤ 3% (trim ~481 of 522 vested). Intent → 15% limit (trim ~316). Also: does vested employer stock count as Core when §2 requires FCF-positive? Decides the AMZN trim size. Source: research/2026-12-06-amzn.md, -risk-amzn.md
+- 2026-12-06: RSU tax: mandate §7 says 25%, holdings note says ~40% (Section 102 ordinary-income portion?). Add vest-date basis per lot to holdings.csv. Source: research/2026-12-06-risk-amzn.md
 
 ## Observations (auto-logged)
 <!-- YYYY-MM-DD: observation, source file -->

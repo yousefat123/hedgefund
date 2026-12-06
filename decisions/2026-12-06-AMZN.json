@@ -1,0 +1,94 @@
+{
+ "ticker": "AMZN",
+ "date": "2026-12-06",
+ "intent": "review-held",
+ "decision": "TRIM",
+ "decided_by_gate": "all passed",
+ "sleeve": "core",
+ "one_line": "TRIM (staged): vested AMZN is 37.9% of the book vs the 15% limit. FA \u22129 (Avoid) and weighted $233 vs $254.52 (HOLD band) give no reason to run an over-limit position. Police 7/10: right direction; size hinges on a PM ruling (V5). Intent reading: sell ~316 of 522 vested shares (\u2192 15%) over \u2264 4 quarters. Literal reading: ~481 (\u2192 3%). Sell new vests at vest. Never add.",
+ "price": {
+  "value": 254.52,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": false,
+   "note": "37.9% vs 15% single-stock limit; employer stock"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -9,
+   "band": "Avoid",
+   "vetoes": [
+    "V5"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": 7,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE TRIM (staged)",
+   "starter_pct": null,
+   "max_pct": 15
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "staged TRIM to 25% / 20% / 15% by ~2027-03 / 06 / 09-12; sell new vests at vest (PM executes; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 233.2,
+  "asymmetry": 0.88,
+  "implied_growth_pct": 14.2,
+  "hist_growth_pct": 11.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 90.2,
+    "t3": 116,
+    "t5": 133
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 221.7,
+    "t3": 285,
+    "t5": 344
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 399.3,
+    "t3": 515,
+    "t5": 646
+   }
+  ]
+ },
+ "thesis": "Fair-to-rich, negative-FCF capex ramp; the 38% concentration vs a 15% limit is the issue.",
+ "falsifier": "TTM FCF after SBC vs the 2027 capex guide; capex \u2264 ~$250B with AWS \u2265 35% \u2192 bull steady state (weighted ~$285).",
+ "invalidation": "EXIT review if: TTM op margin < 11% for 2Q; AWS margin < 33% for 2Q; 2027 capex guide > $300B without AWS \u2265 40%; net debt/EBITDA > 2x or interest cover < 10x; Anthropic below its $83 IPO price for 10 sessions or an Anthropic/OpenAI backlog cut; adverse FTC structural remedy; V2 limb 3 firing (only ~$5\u20138B of headroom).",
+ "risks": [
+  "Concentration: salary + 38% of the book in one stock (AI-capex/megacap de-rating hits both)",
+  "Capex/debt ramp: V2 limb 3 near firing; $419B commitments",
+  "FTC monopolization trial (moved to ~March 2027, unconfirmed); Anthropic mark volatility"
+ ],
+ "next_review": "2027-02-12",
+ "research_file": "research/2026-12-06-amzn.md"
+}

@@ -9,7 +9,7 @@ Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify p
 - [x] Batch 2: V, MA (Buffett #4/#5: is the moat priced fairly?), IBKR (A-weak reserve)
 - [x] Batch 3: ASML, AMAT (11-28 scan reserves, cyclicals → L12 mid-cycle), ALAB (reserve)
 - [x] Batch 4: BKNG, NICE, NOW (cheap on screen but behind TA V4: FA work now sets valuation levels for when the chart turns)
-- [ ] Batch 5 (held-position reviews, mandate §5 backfill / Tester P2): MU (earnings 12-17), CRWV, AMZN (employer: review = HOLD/TRIM only, never add)
+- [x] Batch 5 (held-position reviews, mandate §5 backfill / Tester P2): MU (earnings 12-17), CRWV, AMZN (employer: review = HOLD/TRIM only, never add)
 - [ ] Later (blocked): ADBE (earnings 2026-12-09, V3 → after the print), AVGO (earnings 2026-12-09)
 
 ## Log
@@ -18,4 +18,7 @@ Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify p
 - 2026-12-06 batch 3: ASML NO TRADE (wtd 1,086 vs 1,323; ≤ ~$920) · AMAT NO TRADE (wtd 231 vs 322; ≤ ~$190) · ALAB NO TRADE (wtd 125.5 vs 201.43; ≤ ~$100)
 - 2026-12-06 batch 4: BKNG WATCH (near-miss: FA 67, 1.78:1; pass ≤ ~$146) · NOW WATCH (near-miss: 1.90:1, pass ≤ ~$82.76; FA 8) · NICE NO TRADE (3-year only; decelerating)
 - 2026-12-06 ~11:00Z: usage limit hit mid-batch 5; heartbeats only arrived at 20:42Z with the PM's message. Resumed.
-- 2026-12-06 batch 5: CRWV EXIT (vetoes V1/V2/V4/V8, Police 8/10, Risk approve; loss ≈ $4.5k offsets gains) · MU HOLD no ADD (Police 5/10; re-check 12-18) · AMZN pending
+- 2026-12-06 batch 5: CRWV EXIT (vetoes V1/V2/V4/V8, Police 8/10, Risk approve; loss ≈ $4.5k offsets gains) · MU HOLD no ADD (Police 5/10; re-check 12-18) · AMZN TRIM staged to 15% (Police 7/10, Risk approve; size hinges on PM V5 ruling)
+
+## Status 2026-12-06 end of day
+17 names deep-dived (12 new ideas + 2 near-miss + 3 held). New BUYs: 0. Held actions: CRWV EXIT, AMZN TRIM (staged), MU HOLD. Next: MU re-check 2026-12-18 (post-print); ADBE and AVGO after their 2026-12-09 prints; remaining held names (TSLA, NVDA, META, MSFT, SOFI, UBER, BMNR, MSTR) still need §5 notes.
