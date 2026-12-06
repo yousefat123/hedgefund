@@ -1,0 +1,92 @@
+{
+ "ticker": "AMAT",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: a de-rating from ~49x, not broken (Q4 revenue +53%, guide up). But on L12 mid-cycle EPS (~$11.4) it's 28x, and the price implies ~12.5% FCF growth vs a 9.1% revenue CAGR. Weighted $231 vs $322 (11-27 close), 0.12:1. Pass price ~$190.",
+ "price": {
+  "value": 322.04,
+  "asof": "2026-11-27",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "semicap, mcap ~$255B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 13,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$190 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 231,
+  "asymmetry": 0.12,
+  "implied_growth_pct": 12.5,
+  "hist_growth_pct": 9.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 108,
+    "t3": 129,
+    "t5": 133
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": "~236 (derived)",
+    "t3": 285,
+    "t5": 305
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": "~345 (derived)",
+    "t3": 426,
+    "t5": 468
+   }
+  ]
+ },
+ "thesis": "De-rating; at 28x mid-cycle EPS the price still implies ~12.5% FCF growth.",
+ "falsifier": "Non-GAAP operating margin at Q1/Q2 FY27: \u2265 35% on \u2265 $11B revenue would make the 32% base too low.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$190, or if the PM sets an AI-structural mid-cycle margin (decision pending).",
+ "risks": [
+  "Semicap cycle; China 27% of revenue, MATCH Act",
+  "Besi ASR size undisclosed; $653M Q4 strategic-investment loss",
+  "AI-capex concentration with NVDA/MU held"
+ ],
+ "next_review": "2027-02-13",
+ "research_file": "research/2026-12-06-amat.md"
+}

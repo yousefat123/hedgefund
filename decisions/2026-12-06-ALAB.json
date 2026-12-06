@@ -1,0 +1,92 @@
+{
+ "ticker": "ALAB",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: a real, profitable, net-cash grower, but the \u221259% is hype-multiple compression (fwd P/E 143x \u2192 46x), not a discount. After SBC the price needs ~30%/yr FCF growth for 10 years. Weighted $125.5 vs $201.43, 0.25:1. Pass price ~$100.",
+ "price": {
+  "value": 201.43,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "AI connectivity, mcap ~$37.7B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 18,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$100 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 125.5,
+  "asymmetry": 0.25,
+  "implied_growth_pct": 47,
+  "hist_growth_pct": 171,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 28,
+    "t3": 36,
+    "t5": 43
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 115,
+    "t3": 151,
+    "t5": 201
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 244,
+    "t3": 323,
+    "t5": 471
+   }
+  ]
+ },
+ "thesis": "Hype multiple compressing; after-SBC FCF yield 0.29%.",
+ "falsifier": "Top-customer share (53%) with gross margin (72.3%) as the partner metric.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$100, or no customer > 35% with Scorpio X at \u2265 4 customers and GM \u2265 72%.",
+ "risks": [
+  "Customer concentration 53% (Amazon-linked warrants)",
+  "Competition (Broadcom, Marvell; UALink comments)",
+  "SBC 15% of revenue; $803M unrecognized RSU expense; insider selling"
+ ],
+ "next_review": "2027-02-12",
+ "research_file": "research/2026-12-06-alab.md"
+}

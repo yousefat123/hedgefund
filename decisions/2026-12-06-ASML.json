@@ -1,0 +1,92 @@
+{
+ "ticker": "ASML",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: excellent business, but the \u221234% is a de-rating, not a discount. On mid-cycle FCF (L12) it's 37.7x EV/FCF and the price implies ~13%/yr for 10 years. Weighted $1,086 vs $1,323 (\u221218%), 0.50:1. Pass price ~$920.",
+ "price": {
+  "value": 1323.35,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "semicap, mcap ~$520B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 39,
+   "band": "Watchlist",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$920 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 1086,
+  "asymmetry": 0.5,
+  "implied_growth_pct": 13.3,
+  "hist_growth_pct": 16.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 513,
+    "t3": 612,
+    "t5": 719
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 1050,
+    "t3": 1275,
+    "t5": 1397
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 1732,
+    "t3": 2150,
+    "t5": 2486
+   }
+  ]
+ },
+ "thesis": "De-rating from a premium multiple; mid-cycle FCF yield 2.6%, price implies ~13% growth.",
+ "falsifier": "Customer down payments (non-current contract liabilities \u20ac9.30B); two quarterly declines, or an FY27 GM guide < 54%, break the demand leg.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$920.",
+ "risks": [
+  "Customer concentration (top two 38% of FY25)",
+  "China ~20\u201329% of sales; Affiliates Rule suspension ends 2027-01-10",
+  "Memory 46% of Q3 system sales (cycle)"
+ ],
+ "next_review": "2027-01-28",
+ "research_file": "research/2026-12-06-asml.md"
+}

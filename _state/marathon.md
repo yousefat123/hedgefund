@@ -7,9 +7,11 @@ Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify p
 ## Queue (priority order; why)
 - [x] Batch 1: PYPL (Buffett #3, 9% FCF yld), QCOM (weekly focus, no TA veto), VRT (weekly focus)
 - [x] Batch 2: V, MA (Buffett #4/#5: is the moat priced fairly?), IBKR (A-weak reserve)
-- [ ] Batch 3: ASML, AMAT (11-28 scan reserves, cyclicals → L12 mid-cycle), ALAB (reserve)
+- [x] Batch 3: ASML, AMAT (11-28 scan reserves, cyclicals → L12 mid-cycle), ALAB (reserve)
+- [ ] Batch 4: BKNG, NICE, NOW (cheap on screen but behind TA V4: FA work now sets valuation levels for when the chart turns)
 - [ ] Later (blocked): ADBE (earnings 2026-12-09, V3 → after the print), AVGO (earnings 2026-12-09)
 
 ## Log
 - 2026-12-06 batch 1: PYPL NO TRADE (Police 5/10, TA V1; re-look ≤ ~$45) · QCOM NO TRADE (research, wtd 150 vs 161.97; ≤ ~$125) · VRT NO TRADE (research, wtd 182 vs 191.54, V6; ≤ ~$140)
 - 2026-12-06 batch 2: V NO TRADE (wtd 334 vs 430.97; ≤ ~$275–291) · MA NO TRADE (wtd 532 vs 668.06; ≤ ~$452) · IBKR NO TRADE (wtd 54 vs 78.23, V6; ≤ ~$62–65)
+- 2026-12-06 batch 3: ASML NO TRADE (wtd 1,086 vs 1,323; ≤ ~$920) · AMAT NO TRADE (wtd 231 vs 322; ≤ ~$190) · ALAB NO TRADE (wtd 125.5 vs 201.43; ≤ ~$100)
