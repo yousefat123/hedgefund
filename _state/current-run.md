@@ -19,4 +19,4 @@
 2026-12-06 ~11:00Z: 5-hour usage limit hit mid-research (resets 12:20Z). The heartbeats queued but only reached the session at 20:42Z, when the PM wrote. Resume: rerun MU (reuse research/_calc/2026-12-06-mu-*.py) and AMZN research, then Police/Graphie/Risk on all three.
 
 ## Next
-AMZN held review still open (research never ran: usage limit). Run research → Police → Risk (HOLD/TRIM/EXIT only).
+AMZN research ✓ (FA −9 Avoid; V5 literal pre-profit fired; weighted 233.2 vs 254.52, 0.88:1; lean TRIM). Next: Police + Risk (tax, size) in parallel, then memo.
