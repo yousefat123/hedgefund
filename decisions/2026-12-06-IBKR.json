@@ -1,0 +1,94 @@
+{
+ "ticker": "IBKR",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: an excellent broker (accounts +35%, 78% pretax margin, no debt) but priced for ~27% sustained ROE. Weighted $54 vs $78.23 (\u221231%), and V6 (broker metrics null). Margin loans \u221214% m/m in November.",
+ "price": {
+  "value": 78.23,
+  "asof": "2026-11-27",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "broker, Class A mcap ~$35B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 30,
+   "band": "Watchlist",
+   "vetoes": [
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$62-65 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 54.19,
+  "asymmetry": -0.06,
+  "implied_growth_pct": null,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 29.16,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 56.04,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 75.5,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Excellent broker, priced for perfection; NIM and margin loans falling.",
+ "falsifier": "NIM (1.99%) and margin-loan balances ($91.8B Nov); NIM \u2265 ~1.9% with loans back above $105B weakens the bear case.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$62\u201365, after the PM decides broker metric substitutions (V6).",
+ "risks": [
+  "Rate cuts compress NII (100bp \u2248 \u2212$472M, 7.6% of 2027E EPS)",
+  "Margin-loan deleveraging (\u221214% m/m)",
+  "Controlled company (Peterffy ~67% economics), TRA"
+ ],
+ "next_review": "2027-01-27",
+ "research_file": "research/2026-12-06-ibkr.md"
+}

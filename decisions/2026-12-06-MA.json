@@ -1,0 +1,92 @@
+{
+ "ticker": "MA",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: great business (58.6% op margin, FA 50) but fully priced. Weighted $532 vs $668.06 (\u221220.4%), 0.06:1. The price needs ~14%/yr FCF growth while 9M'26 FCF is \u22128.6% YoY. Pass price ~$452.",
+ "price": {
+  "value": 668.06,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "payments, mcap ~$585B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 50,
+   "band": "Buy on weakness",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$452 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 531.78,
+  "asymmetry": 0.06,
+  "implied_growth_pct": 14,
+  "hist_growth_pct": 20.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 335,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 552.6,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 687,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Great business, fully priced; FCF lagging earnings in 2026.",
+ "falsifier": "TTM FCF after SBC growth (needs ~14%/yr; TTM $14.8B vs FY25 $15.8B).",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$452 (\u2264 ~$543 on Method A only).",
+ "risks": [
+  "FCF lagging net income (9M \u22128.6%); payouts above FCF funded with debt",
+  "Litigation: MDL, Block/Intuit > $5B claims, UK collective actions; CCCA risk in the new Congress",
+  "Rebates/incentives outgrowing network revenue"
+ ],
+ "next_review": "2027-01-28",
+ "research_file": "research/2026-12-06-ma.md"
+}
