@@ -7,8 +7,8 @@
 - Holdings (portfolio/holdings.csv): MU 7 sh @ 678.94 (3-year); CRWV 122 sh @ 84.72 (3-year); AMZN 522 vested + 301 unvested RSUs.
 
 ## Stages
-- [ ] Research: CRWV ✓ (FA −59 AVOID; vetoes V1, V2, V4, V8; weighted 42.71 vs 47.94; HELD VIEW lean EXIT) · MU ✗ interrupted by usage limit (calc scripts only, no report) · AMZN ✗ interrupted (nothing saved)
-- [ ] Police
+- [ ] Research: CRWV ✓ (FA −59 AVOID; vetoes V1, V2, V4, V8; weighted 42.71 vs 47.94; HELD VIEW lean EXIT) · MU ✓ rerun (FA 49 Buy-on-weakness, no veto, weighted 1,228 vs 727.08, 4.3:1; lean HOLD, ADD only after 12-17 print) · AMZN ✗ interrupted (nothing saved)
+- [ ] Police: CRWV 8/10, EXIT holds ✓ · MU pending
 - [ ] Graphie
 - [ ] Risk
 - [ ] Memo

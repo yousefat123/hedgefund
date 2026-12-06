@@ -18,7 +18,7 @@ print("\n== Reverse DCF (EV target, 9%, tg 3%, 10y constant growth) ==")
 bases={"PEAK: FY26/TTM FCF (OCF-capex) 58.963":58.963,
  "PEAK after SBC 57.630":57.630,
  "Q4 FY26 annualised FCF (32.863x4) -- run-rate, informational":32.863*4,
- "MID-CYCLE alt: 5y cumulative-weighted FCF margin 23.9% x FY26 rev 133.2 = %.1f"%(0.2387*133.188):0.2387*133.188,
+ "MID-CYCLE alt: 5y cumulative-weighted FCF margin 23.9pct x FY26 rev 133.2 = %.1f"%(0.2387*133.188):0.2387*133.188,
  "MID-CYCLE (L12 base): 5y avg annual FCF FY22-26 = 11.550":11.550,
  "MID-CYCLE after SBC 10.700":10.700}
 imp={}
@@ -70,7 +70,7 @@ asym=(bull-P)/(P-bear) if P>bear else float('inf')
 print(f"Asymmetry (bull {bull:.0f} - P)/(P - bear {bear:.0f}) = {asym:.2f}:1")
 for N in (3,5):
     Wt=sum(r['w']*r['t'][N] for r in res.values()); print(f"Weighted yr{N} target {Wt:.0f} ({((Wt/P)**(1/N)-1)*100:+.1f}%/yr); bear {res['Bear']['t'][N]:.0f} base {res['Base']['t'][N]:.0f} bull {res['Bull']['t'][N]:.0f}")
-print("Pass price at >=+15% & 2:1 -> price<= weighted/1.15 = %.0f ; 2:1 price=(bull+2*bear)/3 = %.0f"%(W/1.15,(bull+2*bear)/3))
+print("Pass price at +15pct and 2:1 -> price<= weighted/1.15 = %.0f ; 2:1 price=(bull+2*bear)/3 = %.0f"%(W/1.15,(bull+2*bear)/3))
 print("Weights sens:")
 for w in ((.35,.45,.20),(.40,.40,.20),(.20,.50,.30),(.33,.34,.33)):
     Wx=w[0]*bear+w[1]*base+w[2]*bull; print("  ",w,"-> %.0f (%+.0f%%)"%(Wx,(Wx/P-1)*100))
