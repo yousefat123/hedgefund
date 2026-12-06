@@ -1,0 +1,92 @@
+{
+ "ticker": "QCOM",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: FA \u22129 (Avoid). Weighted $150 vs $161.97 (\u22127.2%), 0.87:1. The Apple loss plus memory-cost margin squeeze plus a loss-making Data Center push is priced fairly, not cheaply. Re-look at \u2264 ~$125.",
+ "price": {
+  "value": 161.97,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "semis, mcap ~$175B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -9,
+   "band": "Avoid",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$125 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 150,
+  "asymmetry": 0.87,
+  "implied_growth_pct": 12.3,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 60,
+    "t3": 68,
+    "t5": 73
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 145,
+    "t3": 177,
+    "t5": 210
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 251,
+    "t3": 317,
+    "t5": 398
+   }
+  ]
+ },
+ "thesis": "Not a classic value trap, but earnings power is falling (FY27 EPS ~$9.6 vs $10.54); price implies ~12% FCF growth after SBC.",
+ "falsifier": "QCT EBT margin (Q4 FY26 24%, Q1 FY27 guide 20\u201322%).",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$125, or Q1 FY27 shows QCT EBT \u2265 22% and Data Center \u2265 $1B/quarter.",
+ "risks": [
+  "Apple modem loss not finished; two customers are 42% of revenue",
+  "Handset margin squeeze from memory costs",
+  "Data Center losses; $18.6B purchase obligations; Arm litigation pending"
+ ],
+ "next_review": "2027-02-05",
+ "research_file": "research/2026-12-06-qcom.md"
+}

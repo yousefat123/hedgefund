@@ -1,0 +1,94 @@
+{
+ "ticker": "VRT",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: a de-rating, not a broken business (Q3 sales +61%, guide raised). But the price still implies ~13% 10-yr growth on normalized FCF. Weighted $182 vs $191.54, 0.80:1, and V6 (3 nulls). Re-look at \u2264 ~$140.",
+ "price": {
+  "value": 191.54,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "data-center power, mcap ~$74B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 31,
+   "band": "Watchlist",
+   "vetoes": [
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$140 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 182,
+  "asymmetry": 0.8,
+  "implied_growth_pct": 13.2,
+  "hist_growth_pct": 21.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 64,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 186,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 293,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "De-rating (fwd P/E ~27x to 19x), not broken; but price implies ~13% growth on normalized FCF, so fair rather than cheap.",
+ "falsifier": "Normalized FCF margin ex-working capital (base 16%): watch deferred revenue ($4.12B) vs inventory ($3.29B).",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$140, or with backlog disclosure restored and normalized FCF margin \u2265 18%.",
+ "risks": [
+  "AI data-center capex cycle (L12 cyclical)",
+  "Orders/backlog no longer disclosed; deposit-funded FCF could reverse",
+  "UIG + PurgeRite earn-outs; pending 2022 securities class action"
+ ],
+ "next_review": "2027-02-11",
+ "research_file": "research/2026-12-06-vrt.md"
+}

@@ -5,9 +5,10 @@ Rules: batches of ≤ 3 tickers (L7), full pipeline per CLAUDE.md, checkpoint + 
 Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify per ticker (StockAnalysis history pages work via WebFetch for stocks).
 
 ## Queue (priority order; why)
-- [ ] Batch 1: PYPL (Buffett #3, 9% FCF yld), QCOM (weekly focus, no TA veto), VRT (weekly focus)
+- [x] Batch 1: PYPL (Buffett #3, 9% FCF yld), QCOM (weekly focus, no TA veto), VRT (weekly focus)
 - [ ] Batch 2: V, MA (Buffett #4/#5: is the moat priced fairly?), IBKR (A-weak reserve)
 - [ ] Batch 3: ASML, AMAT (11-28 scan reserves, cyclicals → L12 mid-cycle), ALAB (reserve)
 - [ ] Later (blocked): ADBE (earnings 2026-12-09, V3 → after the print), AVGO (earnings 2026-12-09)
 
 ## Log
+- 2026-12-06 batch 1: PYPL NO TRADE (Police 5/10, TA V1; re-look ≤ ~$45) · QCOM NO TRADE (research, wtd 150 vs 161.97; ≤ ~$125) · VRT NO TRADE (research, wtd 182 vs 191.54, V6; ≤ ~$140)

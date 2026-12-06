@@ -1,0 +1,92 @@
+{
+ "ticker": "PYPL",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "police",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE: genuinely cheap (price implies FCF after SBC shrinking 5%/yr), but Police 5/10. The 8.7:1 rests on a mild bear ($49 vs a realistic $38.5) and Method B's terminal value, with the Feb-2027 reset under a new CFO coming. TA also vetoes (V1, R:R 0.68). Re-look at \u2264 ~$45.",
+ "price": {
+  "value": 57.51,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech, mcap ~$48B"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 45,
+   "band": "Buy on weakness",
+   "vetoes": []
+  },
+  "police": {
+   "pass": false,
+   "score": 5,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": false,
+   "verdict": "NO TRADE",
+   "score": 19,
+   "veto": "V1"
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "re-look at <= ~$45 (valuation) or a hold of 53.7-54.5 with re-score (TA); no trigger",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 93.78,
+  "asymmetry": 8.7,
+  "implied_growth_pct": -5.4,
+  "hist_growth_pct": 9.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 49.13,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 97.8,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 130.4,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Cheap on cash (price implies -5%/yr FCF), but the lead metric is flat underneath and the Feb-2027 reset under new management is a known gap risk.",
+ "falsifier": "TM$ excluding interest on customer balances, YoY (Q3'26 +3%, ~0 ex reserve release); below 0% for 2 quarters invalidates.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$45, or if the Feb-2027 guide shows FY27 TM$ ex-interest \u2265 +2% with no reserve help, FY26 adj. FCF \u2265 $7.0B and buybacks \u2265 $5B.",
+ "risks": [
+  "Mild bear inflates the asymmetry; the BUY leans on Method B's terminal value",
+  "Feb-2027 Q4 print + FY27 guide + 3-yr plan with a new CFO (CRO also leaving): reset risk",
+  "Branded-checkout erosion (take rate falling, PayPal-products revenue \u2212$240M YoY); open FTC/FCA/CFPB/German FCO probes"
+ ],
+ "next_review": "2027-02-04",
+ "research_file": "research/2026-12-06-pypl.md"
+}
