@@ -1,0 +1,92 @@
+{
+ "ticker": "NICE",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: cheap against a decelerating business, not mispriced. Out of the core sleeve on size ($5.0B < $10B, V5); 3-year composite 28 (Pass). Weighted $105 vs $85.02 (+23.5%), 1.76:1, and the \"7x P/E\" is non-GAAP (GAAP 13.8x).",
+ "price": {
+  "value": 85.02,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "core V5 (size); 3-year only"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 28,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "no level; needs KPI turn (NRR) first",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 105.04,
+  "asymmetry": 1.76,
+  "implied_growth_pct": 4.7,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 35.66,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 106.28,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 171.95,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Partial value trap: falling cash flow, not seats yet.",
+ "falsifier": "Cloud NRR (106%) and organic cloud growth (~10%), with FCF margin after SBC.",
+ "invalidation": "n/a (no position). Lab BUY at \u2264 ~$81, but the composite would still be Pass/Watchlist; needs NRR stabilization.",
+ "risks": [
+  "AI compression of contact-center economics (NRR, backlog)",
+  "FCF guide implies a weak Q4",
+  "Goodwill 48% of market cap; buybacks above FCF"
+ ],
+ "next_review": "2027-02-19",
+ "research_file": "research/2026-12-06-nice.md"
+}

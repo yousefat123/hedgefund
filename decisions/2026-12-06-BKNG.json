@@ -1,0 +1,92 @@
+{
+ "ticker": "BKNG",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "WATCH-FOR-LEVEL",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "WATCH-FOR-LEVEL (near-miss): FA 67, Buy band, no veto. The price implies ~1% FCF growth vs 22%/yr FCF/share history. Weighted $188 vs $150.49 (+25%), but asymmetry 1.78:1 (bar 2:1). Passes at \u2264 ~$146 (\u22123%) or once the FTC matter resolves. Also TA V4 (unverified).",
+ "price": {
+  "value": 150.49,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "travel marketplace, mcap ~$112B"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 67,
+   "band": "Buy",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$146 \u2192 re-run Police/Graphie/Risk (TA V4 must clear)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 188.32,
+  "asymmetry": 1.78,
+  "implied_growth_pct": 1.1,
+  "hist_growth_pct": 22,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 91.14,
+    "t3": 109,
+    "t5": 111
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": "see file",
+    "t3": 260,
+    "t5": 310
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": "see file",
+    "t3": 333,
+    "t5": 413
+   }
+  ]
+ },
+ "thesis": "Price implies ~1% FCF growth for a 22%/yr FCF/share compounder; genuine bear (\u221239%) keeps asymmetry at 1.78:1.",
+ "falsifier": "Marketing expense as % of gross bookings (Q3'26 4.75%); +50bp YoY for 2 quarters = moat eroding.",
+ "invalidation": "n/a (no position). Re-open (full pipeline) at \u2264 ~$146, or on an FTC resolution that de-risks the bear.",
+ "risks": [
+  "AI agents disintermediating OTAs (marketing cost as the tell)",
+  "FTC complaint (may seek more than $1.0B); EU DSA, Spain CNMC, other probes",
+  "Travel-demand softness; negative equity from buybacks"
+ ],
+ "next_review": "2026-12-18",
+ "research_file": "research/2026-12-06-bkng.md"
+}

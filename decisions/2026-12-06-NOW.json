@@ -1,0 +1,92 @@
+{
+ "ticker": "NOW",
+ "date": "2026-12-06",
+ "intent": "buy",
+ "decision": "WATCH-FOR-LEVEL",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "WATCH-FOR-LEVEL (near-miss): weighted $114.80 vs $84.46 (+36%), asymmetry 1.90:1 (bar 2:1). Passes at \u2264 ~$82.76, only 2% below the close. But FA is 8 (Pass): GAAP margins, SBC 15% of revenue, DOJ probe. TA V4 likely.",
+ "price": {
+  "value": 84.46,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "software, mcap ~$88B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 8,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$80-83 (composite still Pass: needs FY27 guide too)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 114.8,
+  "asymmetry": 1.9,
+  "implied_growth_pct": 12.8,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 35.14,
+    "t3": 37.6,
+    "t5": 40.48
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 123.03,
+    "t3": 146.87,
+    "t5": 180.67
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 178.02,
+    "t3": 216.49,
+    "t5": 275.02
+   }
+  ]
+ },
+ "thesis": "Real upside but thin asymmetry; composite dragged by GAAP margins and SBC.",
+ "falsifier": "cRPO growth: < 17% reported for 2 quarters breaks the base case.",
+ "invalidation": "n/a (no position). Re-run at \u2264 ~$80 or on the FY27 guide (~2027-01-27).",
+ "risks": [
+  "AI agents vs the seat model",
+  "Debt-funded M&A spree; a federal channel partner is 11% of revenue",
+  "DOJ investigation (no accrual); SBC 15% of revenue"
+ ],
+ "next_review": "2027-01-28",
+ "research_file": "research/2026-12-06-now.md"
+}
