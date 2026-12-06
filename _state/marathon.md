@@ -17,3 +17,5 @@ Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify p
 - 2026-12-06 batch 2: V NO TRADE (wtd 334 vs 430.97; ≤ ~$275–291) · MA NO TRADE (wtd 532 vs 668.06; ≤ ~$452) · IBKR NO TRADE (wtd 54 vs 78.23, V6; ≤ ~$62–65)
 - 2026-12-06 batch 3: ASML NO TRADE (wtd 1,086 vs 1,323; ≤ ~$920) · AMAT NO TRADE (wtd 231 vs 322; ≤ ~$190) · ALAB NO TRADE (wtd 125.5 vs 201.43; ≤ ~$100)
 - 2026-12-06 batch 4: BKNG WATCH (near-miss: FA 67, 1.78:1; pass ≤ ~$146) · NOW WATCH (near-miss: 1.90:1, pass ≤ ~$82.76; FA 8) · NICE NO TRADE (3-year only; decelerating)
+- 2026-12-06 ~11:00Z: usage limit hit mid-batch 5; heartbeats only arrived at 20:42Z with the PM's message. Resumed.
+- 2026-12-06 batch 5: CRWV EXIT (vetoes V1/V2/V4/V8, Police 8/10, Risk approve; loss ≈ $4.5k offsets gains) · MU HOLD no ADD (Police 5/10; re-check 12-18) · AMZN pending

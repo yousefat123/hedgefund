@@ -8,12 +8,15 @@
 
 ## Stages
 - [ ] Research: CRWV ✓ (FA −59 AVOID; vetoes V1, V2, V4, V8; weighted 42.71 vs 47.94; HELD VIEW lean EXIT) · MU ✓ rerun (FA 49 Buy-on-weakness, no veto, weighted 1,228 vs 727.08, 4.3:1; lean HOLD, ADD only after 12-17 print) · AMZN ✗ interrupted (nothing saved)
-- [ ] Police: CRWV 8/10, EXIT holds ✓ · MU pending
-- [ ] Graphie
-- [ ] Risk
-- [ ] Memo
-- [ ] Brain
+- [x] Police: CRWV 8/10 (EXIT holds) · MU 5/10 (no ADD)
+- [x] Graphie: skipped (CRWV exit by vetoes; MU no ADD, V3 window)
+- [x] Risk: CRWV APPROVE EXIT; MU post-print ADD ≤ 2–2.5% (moot)
+- [x] Memo: CRWV EXIT, MU HOLD (AMZN pending)
+- [x] Brain: watchlist/CRWV.md, watchlist/MU.md (HOLDING)
 - [ ] Commit
 
 ## Interruption
 2026-12-06 ~11:00Z: 5-hour usage limit hit mid-research (resets 12:20Z). The heartbeats queued but only reached the session at 20:42Z, when the PM wrote. Resume: rerun MU (reuse research/_calc/2026-12-06-mu-*.py) and AMZN research, then Police/Graphie/Risk on all three.
+
+## Next
+AMZN held review still open (research never ran: usage limit). Run research → Police → Risk (HOLD/TRIM/EXIT only).

@@ -1,0 +1,97 @@
+{
+ "ticker": "CRWV",
+ "date": "2026-12-06",
+ "intent": "review-held",
+ "decision": "EXIT",
+ "decided_by_gate": "all passed",
+ "sleeve": "3-year",
+ "one_line": "EXIT: four FA vetoes fired (V1 material weakness, V2 leverage/coverage, V4 dilution, V8 runway). Police 8/10 confirms the EXIT holds; Risk Boss approves a full exit. The ~$4,487 realized loss can offset capital gains (25% ceiling \u2248 $1,122; verify with your tax advisor).",
+ "price": {
+  "value": 47.94,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "pre-profit, 3-year sleeve, under 3% cap"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -59,
+   "band": "Avoid",
+   "vetoes": [
+    "V1",
+    "V2",
+    "V4",
+    "V8"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": 8,
+   "verified": "9/9"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE EXIT",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "EXIT full position (PM executes manually; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 42.71,
+  "asymmetry": 1.32,
+  "implied_growth_pct": null,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 0,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 29.9,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 111.1,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Levered AI-compute option failing balance sheet, dilution, controls and runway vetoes.",
+ "falsifier": "GAAP operating income vs net interest (Q3 0.24x).",
+ "invalidation": "Already hit (vetoes). Re-entry only via a fresh pipeline after V1, V4 and V8 clear and unsecured debt is raised at \u2264 11%.",
+ "risks": [
+  "Refinancing wall ($13.4B through 2027) at high unsecured yields",
+  "Customer concentration (OpenAI, Microsoft, Meta); OpenAI funding/revenue reports",
+  "Dilution via ATM/converts; CEO 10b5-1 sales through 2027-03-31"
+ ],
+ "next_review": "2027-02-27",
+ "research_file": "research/2026-12-06-crwv.md"
+}

@@ -1,0 +1,92 @@
+{
+ "ticker": "MU",
+ "date": "2026-12-06",
+ "intent": "review-held",
+ "decision": "HOLD",
+ "decided_by_gate": "police",
+ "sleeve": "3-year",
+ "one_line": "HOLD (no ADD): research found +69% / 4.3:1, but Police 5/10. On a strict mid-cycle base (L12, FY19\u201325) the weighted value is ~$784 (+7.8%), and asymmetry clears 2:1 only via a $420B-revenue bull. No veto and net cash, so no TRIM/EXIT. Invalidation and review date are now written.",
+ "price": {
+  "value": 727.08,
+  "asof": "2026-12-04",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "memory, 3-year sleeve"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 49,
+   "band": "Buy on weakness",
+   "vetoes": []
+  },
+  "police": {
+   "pass": false,
+   "score": 5,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": "APPROVE SMALLER (post-print add, conditional)",
+   "starter_pct": null,
+   "max_pct": 3
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "HOLD; post-print re-check 2026-12-18 (ADD only if Police >= 7)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 1228,
+  "asymmetry": 4.3,
+  "implied_growth_pct": 21.0,
+  "hist_growth_pct": 44.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 356,
+    "t3": 445,
+    "t5": 463
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 1117,
+    "t3": 1376,
+    "t5": 1502
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 2321,
+    "t3": 2785,
+    "t5": 3109
+   }
+  ]
+ },
+ "thesis": "Strong on peak numbers, fair on a strict mid-cycle; hold the existing small position, no new money.",
+ "falsifier": "Non-GAAP gross margin and contract DRAM/NAND pricing; a sequential GM decline while capex rises = peak passed.",
+ "invalidation": "(1) Non-GAAP GM < 80% for 2 quarters or FQ2 guide < 82%; (2) 2 sequential revenue declines; (3) FY27 capex guide > $65B with falling GM guide, or FCF margin < 25% for 2 quarters; (4) loss/cancellation of a long-term supply agreement or customer deposits falling QoQ; (5) close < $480 triggers a fresh pipeline (no averaging down).",
+ "risks": [
+  "Memory-cycle peak: supply response 2027\u201328 (Samsung, SK Hynix, CXMT)",
+  "Earnings 2026-12-17 gap risk (\u00b110\u201315% \u2248 \u00b1$510\u2013760 on 7 sh, tolerable)",
+  "AI-capex factor ~45\u201347% of the book (NVDA, AMZN/AWS, MSFT, META)"
+ ],
+ "next_review": "2026-12-18",
+ "research_file": "research/2026-12-06-mu.md"
+}
