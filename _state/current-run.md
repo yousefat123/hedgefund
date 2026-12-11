@@ -7,7 +7,7 @@ Assumption: the session-2 queue was complete and the marathon idle since 16:26Z;
 - Holdings (portfolio/holdings.csv): BMNR 163 sh @ 38.95 (crypto); MSTR 22 sh @ 91.99 (crypto). Crypto sleeve target 10% incl. proxies.
 
 ## Stages
-- [ ] Research
+- [x] Research: BMNR (FA −41 Avoid; V1,V4,V5,V6,V8; NAV $14.55 vs $12.27 12-04 close, 0.84x; wtd 18.28 is an ETH call; lean EXIT; loss −$4,349) · MSTR (FA −70 Avoid; V2,V4,V6; NAV $52.24–66.62 vs $64.33 12-10 close; wtd 101.77 is a BTC call; lean EXIT; loss −$609)
 - [ ] Police
 - [ ] Graphie: skip (held actions, as B8/B9) unless research suggests ADD
 - [ ] Risk
@@ -16,4 +16,4 @@ Assumption: the session-2 queue was complete and the marathon idle since 16:26Z;
 - [ ] Commit
 
 ## Next
-Research needs: holdings.csv lots, mandate §2 crypto sleeve, latest filings (BMNR ETH holdings/NAV, MSTR BTC holdings, debt, preferreds).
+Police needs: research/2026-12-11-{bmnr,mstr}.md; re-verify NAV inputs (holdings, share counts, preferreds, prices), EXIT vs TRIM.
