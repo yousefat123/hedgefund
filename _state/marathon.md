@@ -22,3 +22,17 @@ Prices: latest = Fri 2026-12-04 close (markets closed for the weekend). Verify p
 
 ## Status 2026-12-06 end of day
 17 names deep-dived (12 new ideas + 2 near-miss + 3 held). New BUYs: 0. Held actions: CRWV EXIT, AMZN TRIM (staged), MU HOLD. Next: MU re-check 2026-12-18 (post-print); ADBE and AVGO after their 2026-12-09 prints; remaining held names (TSLA, NVDA, META, MSFT, SOFI, UBER, BMNR, MSTR) still need §5 notes.
+
+# Session 2: 2026-12-11, ACTIVE until 2026-12-11 23:59 Asia/Jerusalem (21:59Z)
+PM: "keep working from now until 00:00, search for opportunities; if out of tokens, wait and continue."
+Watchdog: an hourly scheduled task (fresh session) resumes from this file if the last origin commit is > 50 min old. Stop all work at 21:59Z.
+
+## Queue (session 2)
+- [ ] B6: ADBE, AVGO (both reported 2026-12-09, now outside V3), APP (11-28 screen: 78% op margin, fwd 19)
+- [ ] B7: MRVL (reported 12-01; 200 SMA rising), MELI, DASH
+- [ ] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
+- [ ] B9 (held §5): TSLA, SOFI, UBER
+- [ ] B10: HOOD, NU, AFRM
+- Skip: ORCL (earnings ~12-14, V3)
+
+## Log (session 2)
