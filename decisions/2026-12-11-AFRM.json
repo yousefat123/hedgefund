@@ -1,0 +1,94 @@
+{
+ "ticker": "AFRM",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: FA 3 (Pass; every variant \u221229 to +28), V6 fires (technical, curable: FY26 10-K audit opinion/Item 9A unread). Weighted $41.42 vs $61.61 (\u221232.8%), 0.25:1; the most generous cell is +2%, 0.95:1. 2:1 only at ~$32.",
+ "price": {
+  "value": 61.61,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 3,
+   "band": "Pass",
+   "vetoes": [
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "Re-look at \u2264 ~$32 (2:1; weighted $41), or after the ~2027-02-04 print if FQ2 GAAP op margin \u2265 12.5%, 30+ DPD \u2264 3.0%, provision < 1.8% of GMV, shares \u2264 342M; V6 clears once the FY26 10-K audit opinion/Item 9A is read.",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 41.42,
+  "asymmetry": 0.25,
+  "implied_growth_pct": 30.8,
+  "hist_growth_pct": 39.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 11.66,
+    "t3": 15.31,
+    "t5": 18.63
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 39.99,
+    "t3": 53.21,
+    "t5": 70.73
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 74.03,
+    "t3": 98.99,
+    "t5": 146.91
+   }
+  ]
+ },
+ "thesis": "Executing (Q1 FY27 revenue +35%, GAAP op income $187M vs $64M, FY27 GMV > $65.25B and GAAP margin > 14.75% guides raised), but at 30.5x FY27 GAAP EPS derived from guidance, 3.8x book, and needing ~30%",
+ "falsifier": "Provision % of GMV (1.80% vs 1.51%): back to \u2264 1.5% with GAAP op margin +2 pts YoY would prove the view wrong; 30+ DPD > 3.2% or provision + purchase-commitment loss > 2.5% of GMV confirms it.",
+ "invalidation": "n/a (no position). Re-look at \u2264 ~$32 (2:1; weighted $41), or after the ~2027-02-04 print if FQ2 GAAP op margin \u2265 12.5%, 30+ DPD \u2264 3.0%, provision < 1.8% of GMV, shares \u2264 342M; V6 clears once the FY26 10-K audit opinion/Item 9A is read.",
+ "risks": [
+  "Credit drift: provision +59% vs GMV +34%; 30+ DPD 2.9% (+35 bps QoQ), ex two loan categories",
+  "Concentration: Amazon 22% of FY25 GMV (top five 47%); Celtic/Lead Bank originate, Evolve sole card issuer",
+  "Funding and off-balance-sheet: $9.1B warehouse/ABS debt; $7.8B sold loans with repurchase/risk-sharing exposure (FY25)"
+ ],
+ "next_review": "2027-02-05",
+ "research_file": "research/2026-12-11-afrm.md"
+}

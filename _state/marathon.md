@@ -32,7 +32,7 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - [x] B7: MRVL (reported 12-01; 200 SMA rising), MELI, DASH
 - [x] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
 - [x] B9 (held §5): TSLA, SOFI, UBER
-- [ ] B10: HOOD, NU, AFRM
+- [x] B10: HOOD, NU, AFRM
 - Skip: ORCL (earnings ~12-14, V3)
 
 ## Log (session 2)
@@ -40,3 +40,5 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - 2026-12-11 B7: MRVL NO TRADE (V3; Lumentum deal) · MELI NO TRADE (V3/V6 on FCF definition; value +45%) · DASH NO TRADE (fair; ≤ ~$133; Instacart risk)
 - 2026-12-11 B8 (held): NVDA EXIT (V1 governance; loss −$2.4k) · META EXIT (Police 7/10; ~flat) · MSFT TRIM 6 of 12 (gain $358, offset by loss pool)
 - 2026-12-11 B9 (held, watchdog-resumed): TSLA EXIT 70 sh (V3+V5, out of sector; Police 7; tax $984–2,724) · SOFI EXIT 500 sh (V4/V6/V7; Police 8; loss −$385) · UBER HOLD no ADD (Police 5; invalidation close < $52; review 2027-02-11)
+- 2026-12-11 B10: HOOD NO TRADE (FA 30, V6; +5.5%, 1.01:1; ≤ ~$62.5) · NU NO TRADE (FA 39, V6; −18%; ≤ ~$8.48) · AFRM NO TRADE (FA 3, V6; −33%; ≤ ~$32)
+- 2026-12-11 16:30Z: session-2 queue complete (watchdog). No queued batches remain.

@@ -1,0 +1,94 @@
+{
+ "ticker": "NU",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: V6 fires (structural lender nulls + no guidance + Q3'26 cash flow unverified), and value fails: weighted $10.06 vs $12.23 (\u221217.7%), 0.36:1 at the spec's 12.5% bank CoE. Even 9% CoE gives only +9%, 1.39:1. Credit aging (90+ NPL 6.6% \u2192 7.3%), 2027 tax step-up, ~6\u20138 pts of USD growth is BRL tailwind.",
+ "price": {
+  "value": 12.23,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 39,
+   "band": "Watchlist",
+   "vetoes": [
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "Re-look at \u2264 ~$8.48 (2:1 at 12.5% CoE), or \u2264 ~$11.21 if the PM rules a 9% bank CoE; V6 must also clear (PM lender-substitute ruling + 9M26 cash flow read). Falsifier: 90+ NPL \u2265 8% for 2Q.",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 10.06,
+  "asymmetry": 0.36,
+  "implied_growth_pct": 13.0,
+  "hist_growth_pct": 66.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 5.38,
+    "t3": 6.54,
+    "t5": 7.33
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 10.1,
+    "t3": 13.34,
+    "t5": 15.46
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 14.67,
+    "t3": 19.95,
+    "t5": 24.51
+   }
+  ]
+ },
+ "thesis": "High-quality operator (Q3'26 NI $1.09B, ROE 32%, efficiency 19.3%, 143M customers, OCF/NI 1.22 over 3 yrs), ~30% off YTD at 14.6x fwd / 4.2x book. But at 12.5% CoE the price needs ~43% perpetual ROE (",
+ "falsifier": "90+ NPL (total portfolio, now 7.3%): \u2265 8.0% for 2 consecutive quarters confirms the bear; \u2264 6.5% with ROE \u2265 30% and flat BRL moves value toward the bull.",
+ "invalidation": "n/a (no position). Re-look at \u2264 ~$8.48 (2:1 at 12.5% CoE), or \u2264 ~$11.21 if the PM rules a 9% bank CoE; V6 must also clear (PM lender-substitute ruling + 9M26 cash flow read). Falsifier: 90+ NPL \u2265 8% for 2Q.",
+ "risks": [
+  "Brazil credit cycle: 90+ NPL 7.3% (12.1% of the interest-earning book), cost of credit +73% vs book +33% FXN",
+  "BRL: ~80%+ Brazil; a permanent \u221210% BRL hit takes weighted value to $8.96 (\u221227%)",
+  "2027 tax step-up (19.2% \u2192 low/mid-20s, ~5\u20136% NI headwind); controlled-company governance"
+ ],
+ "next_review": "2027-02-26",
+ "research_file": "research/2026-12-11-nu.md"
+}

@@ -1,0 +1,94 @@
+{
+ "ticker": "HOOD",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "core",
+ "one_line": "NO TRADE at research: V6 fires (5 nulls: no broker substitutes for gross margin/guidance/FCF history, plus OBS and 5-yr P/E gaps). Even the generous spec-literal multiples give weighted +5.5%, 1.01:1; judgment multiples give \u221225%. 2:1 only at \u2264 ~$62.5, and V6 would still fire.",
+ "price": {
+  "value": 74.35,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 30,
+   "band": "Watchlist",
+   "vetoes": [
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "Re-look at \u2264 ~$62.5 (literal 2:1; the judgment set needs ~$50\u201355) AND V6 cleared (PM broker-substitution ruling + OBS/commitments and 5-yr multiple history filled); or 2 quarters of revenue growth > 25% with pretax margin \u2265 45%.",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 78.44,
+  "asymmetry": 1.01,
+  "implied_growth_pct": 13.0,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 38.44,
+    "t3": 46.9,
+    "t5": 50.5
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 82.39,
+    "t3": 102.3,
+    "t5": 120.8
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 110.53,
+    "t3": 137.8,
+    "t5": 167.6
+   }
+  ]
+ },
+ "thesis": "Good business (revenue CAGR 48.8% FY22\u201325, TTM op margin 45.7%, net cash $3.2B, ROE ~19%), 46% off its high, but the price already assumes ~13% normalized FCF growth for 10 years at 9% (20.7% at 12.5%",
+ "falsifier": "Normalized pretax margin on rising revenue: TTM pretax margin \u2265 47% while TTM revenue growth re-accelerates above 25% (Q3 +11.8%).",
+ "invalidation": "n/a (no position). Re-look at \u2264 ~$62.5 (literal 2:1; the judgment set needs ~$50\u201355) AND V6 cleared (PM broker-substitution ruling + OBS/commitments and 5-yr multiple history filled); or 2 quarters of revenue growth > 25% with pretax margin \u2265 45%.",
+ "risks": [
+  "Crypto and retail trading-volume cyclicality (crypto revenue \u221255% in Q3; 61% transaction-based)",
+  "Rates: \u2212$366M net revenue per 100 bp (15% of TTM pretax); NII already \u22129% y/y",
+  "Citadel 17% of Q3 revenue (PFOF) and event-contract state enforcement/taxes"
+ ],
+ "next_review": "2027-02-11",
+ "research_file": "research/2026-12-11-hood.md"
+}
