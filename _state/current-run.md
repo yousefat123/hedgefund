@@ -10,10 +10,10 @@ Assumption: the session-2 queue was complete and the marathon idle since 16:26Z;
 - [x] Research: BMNR (FA −41 Avoid; V1,V4,V5,V6,V8; NAV $14.55 vs $12.27 12-04 close, 0.84x; wtd 18.28 is an ETH call; lean EXIT; loss −$4,349) · MSTR (FA −70 Avoid; V2,V4,V6; NAV $52.24–66.62 vs $64.33 12-10 close; wtd 101.77 is a BTC call; lean EXIT; loss −$609)
 - [x] Police: BMNR 8/10 PROCEED on EXIT (TRIM meaningless at ~0.59% of book; price 12-09 close $12.50; NAV $14.52, 0.86x; missed $385M pref buyback auth + Ethereum Tower deal; loss ≈ −$4,311) · MSTR 7/10 PROCEED on EXIT (BTC ~$47.5k → NAV $45.36–60.56, trades ABOVE NAV on every basis; ~6,947 BTC sold Q2–Q3; USD assets −22% in 67 days; loss ≈ −$609)
 - [x] Graphie: skipped (held EXIT actions, as B8/B9)
-- [ ] Risk
+- [x] Risk (research/2026-12-11-risk-batch11.md): BMNR APPROVE EXIT 163 sh (loss −$4,311; worth $984 vs 2026 gains if sold by 12-31) · MSTR APPROVE EXIT 22 sh (loss −$609; surplus to known gains). Crypto sleeve ~9.85% stale / ~8% repriced after exits, inside band; no rebalance implied
 - [ ] Memo
 - [ ] Brain
 - [ ] Commit
 
 ## Next
-Risk needs: police/2026-12-11-{bmnr,mstr}.md; both EXIT (losses, no 25% tax; loss-pool use before 12-31); crypto sleeve weight after exits (IBIT top-up question).
+Memo needs: decisions/2026-12-11-{BMNR,MSTR}.md + .json in SOFI/TSLA format; watchlist notes; lessons observations; no paper trades.
