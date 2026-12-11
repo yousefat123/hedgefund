@@ -33,6 +33,7 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - [x] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
 - [x] B9 (held §5): TSLA, SOFI, UBER
 - [x] B10: HOOD, NU, AFRM
+- [ ] B11 (held §5, crypto sleeve; added by watchdog 18:55Z since the queue was empty and the PM asked to keep working to 00:00): BMNR, MSTR (NAV method)
 - Skip: ORCL (earnings ~12-14, V3)
 
 ## Log (session 2)
