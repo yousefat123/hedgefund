@@ -1,0 +1,92 @@
+{
+ "ticker": "UBER",
+ "date": "2026-12-11",
+ "intent": "review-held",
+ "decision": "HOLD",
+ "decided_by_gate": "police",
+ "sleeve": "3-year",
+ "one_line": "HOLD 90 sh, NO ADD: no veto and FA 44 (Watchlist), but Police 5/10 STOP on ADD. On FCF cleaned of the insurance-reserve build and with the signed Delivery Hero/ezCater deals (~$13.5B) and \u20ac4.5B post-quarter notes, value is ~fair (+0.5%, 0.92:1). No tax-loss sale ($165 benefit on a \u2212$660 unrealized loss).",
+ "price": {
+  "value": 61.57,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer (mobility platform), 3-year"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 44,
+   "band": "Watchlist",
+   "vetoes": []
+  },
+  "police": {
+   "pass": false,
+   "score": 5,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE HOLD (no add, no tax-loss sale)",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "HOLD 90 sh, no new money; close < $52 -> fresh pipeline run (no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 77.37,
+  "asymmetry": 1.87,
+  "implied_growth_pct": 1.9,
+  "hist_growth_pct": 18.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 36.28,
+    "t3": 41.1,
+    "t5": 41.04
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 82.16,
+    "t3": 98.6,
+    "t5": 111.04
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 108.9,
+    "t3": 132.47,
+    "t5": 155.18
+   }
+  ]
+ },
+ "thesis": "At ~15x FCF after SBC the price assumes ~2% FCF growth while bookings grow 20% (research). Police: TTM FCF includes $1,834M of insurance-reserve build (non-distributable) plus $602M deferred-tax add-b",
+ "falsifier": "Mobility Gross Bookings growth and segment op income (Q3-26: +18%, $2,362M).",
+ "invalidation": "Any one of: (1) Mobility GB < 12% YoY cc for 2 quarters; (2) TTM FCF after SBC < $6.5B; (3) pro forma net debt / adj. EBITDA > 3x after DH, or the DH bid raised above \u20ac41.50; (4) loss of an AV partner or a Waymo-style exit in a top-10 US market before 2028 (Police: the Austin/Atlanta exit announced 2026-11-04 is borderline already); (5) a fired FA veto (V6 on the guidance null) or a monetary FTC/driver judgment > $1B; (6) close < $52 \u2192 fresh pipeline run. ADD re-look only per Police: \u2264 ~$44 with Mobility GB \u2265 15% through the Q4-26 and Q1-27 prints, or the FY26 10-K showing cleaned FCF (after SBC, ex insurance-reserve build, after the $1.5B VAT) \u2265 $7.5B plus DH accretion within 2 years.",
+ "risks": [
+  "AV disintermediation (Waymo direct, Tesla; Mobility ~70% of segment op income)",
+  "Delivery Hero + ezCater ~$13.5B debt-funded, EUR 4.5B notes",
+  "FCF quality (insurance-reserve float, NOL shield, $2.2B accrued legal/tax, ~$1.5B UK VAT)"
+ ],
+ "next_review": "2027-02-11",
+ "research_file": "research/2026-12-11-uber.md"
+}

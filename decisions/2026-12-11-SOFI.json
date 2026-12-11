@@ -1,0 +1,96 @@
+{
+ "ticker": "SOFI",
+ "date": "2026-12-11",
+ "intent": "review-held",
+ "decision": "EXIT",
+ "decided_by_gate": "all passed",
+ "sleeve": "3-year",
+ "one_line": "EXIT all 500 sh: V4 (shares +10.9%/yr; 6.4%/yr even ex both 2025 raises), V6 and V7 fired; FA \u221231 Avoid after the Police re-score. All-in personal-loan NCO ~3.4% (reported 2.26%) and the outlook is adjusted, not GAAP. The sale realizes \u2212$385 (no tax).",
+ "price": {
+  "value": 13.33,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer; 3-year (pre-profit literal, 1.9% <= 3%)"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -31,
+   "band": "Avoid",
+   "vetoes": [
+    "V4",
+    "V6",
+    "V7"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": 8,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE EXIT",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "EXIT all 500 sh (PM executes manually; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 9.75,
+  "asymmetry": 0.2,
+  "implied_growth_pct": 24.9,
+  "hist_growth_pct": 31.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 7.48,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 8.51,
+    "t3": 12.21,
+    "t5": 15.02
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 14.49,
+    "t3": 20.59,
+    "t5": 27.98
+   }
+  ]
+ },
+ "thesis": "Operations execute (Q3 revenue +42%, NI +73%, CET1 16.9%, members +35%), but the equity is not mispriced to the upside. At 1.78\u00d7 TBV and a 12.5% CoE the price needs a perpetual ROTCE of ~20% vs 8.7% T",
+ "falsifier": "TTM ROTCE (8.7%); a sustained \u2265 15% would break the view.",
+ "invalidation": "Exited. Research's written HOLD invalidation #2 (NCO > 3.0%) is already breached all-in. Re-entry only via a fresh pipeline: price \u2264 ~$8.20 (\u2264 1.1\u00d7 TBV) AND all-in personal-loan NCO < 3.0% for 2 quarters AND FY27 GAAP NI tracking \u2265 $1.1B AND no equity or convert issuance since 2026-09-30.",
+ "risks": [
+  "Credit / FV marks (all-in NCO ~3.4% vs reported 2.26%)",
+  "Dilution (two 2025 raises, in-the-money 2029 converts)",
+  "Earnings quality (OCF -$10.2B TTM; adjusted, not GAAP, outlook)"
+ ],
+ "next_review": "2027-02-05",
+ "research_file": "research/2026-12-11-sofi.md"
+}
