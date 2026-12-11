@@ -1,0 +1,92 @@
+{
+ "ticker": "NOW",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "graphie",
+ "sleeve": "core",
+ "one_line": "NO TRADE: price met the valuation re-look (close $79.95 on 2026-12-10 vs pass <= ~$82.76), but FA is still 8 (Pass, no edge) and Graphie fires TA V4 (28.7% below a falling 200 SMA, score -105). Re-look after the FY27 guide (~2027-01-27) or a weekly close > $94.6.",
+ "price": {
+  "value": 79.95,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "software, mcap ~$88B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 8,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": false,
+   "verdict": "NO TRADE",
+   "score": -105,
+   "veto": "V4"
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "none (V4). Watch signals only: weekly close > $94.6 or a higher low above $79.79 holding 2+ weeks; FY27 guide ~2027-01-27",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 114.8,
+  "asymmetry": null,
+  "implied_growth_pct": 12.8,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 35.14,
+    "t3": 37.6,
+    "t5": 40.48
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 123.03,
+    "t3": 146.87,
+    "t5": 180.67
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 178.02,
+    "t3": 216.49,
+    "t5": 275.02
+   }
+  ]
+ },
+ "thesis": "Real upside but thin asymmetry; composite dragged by GAAP margins and SBC.",
+ "falsifier": "cRPO growth: < 17% reported for 2 quarters breaks the base case.",
+ "invalidation": "n/a (no position). Re-run at ≤ ~$80 or on the FY27 guide (~2027-01-27).",
+ "risks": [
+  "AI agents vs the seat model",
+  "Debt-funded M&A spree; a federal channel partner is 11% of revenue",
+  "DOJ investigation (no accrual); SBC 15% of revenue"
+ ],
+ "next_review": "2027-01-28",
+ "research_file": "research/2026-12-06-now.md"
+}

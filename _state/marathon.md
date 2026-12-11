@@ -34,6 +34,7 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - [x] B9 (held §5): TSLA, SOFI, UBER
 - [x] B10: HOOD, NU, AFRM
 - [x] B11 (held §5, crypto sleeve; added by watchdog 18:55Z since the queue was empty and the PM asked to keep working to 00:00): BMNR, MSTR (NAV method)
+- [x] B12 (watchdog 19:33Z, level sweep): NOW (close 79.95 ≤ pass ~82.76)
 - Skip: ORCL (earnings ~12-14, V3)
 
 ## Log (session 2)
@@ -44,3 +45,4 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - 2026-12-11 B10: HOOD NO TRADE (FA 30, V6; +5.5%, 1.01:1; ≤ ~$62.5) · NU NO TRADE (FA 39, V6; −18%; ≤ ~$8.48) · AFRM NO TRADE (FA 3, V6; −33%; ≤ ~$32)
 - 2026-12-11 16:30Z: session-2 queue complete (watchdog). No queued batches remain.
 - 2026-12-11 B11 (held crypto, watchdog 18:52Z): BMNR EXIT 163 sh (V1/V4/V6/V8; Police 8; loss −$4,311, worth $984 vs 2026 gains if sold by 12-31) · MSTR EXIT 22 sh (V2/V4/V6; Police 7; trades above NAV at BTC ~$47.5k; loss −$609). All held single stocks now have §5 notes (except AMZN/MU already done).
+- 2026-12-11 B12 (watchdog level sweep of all non-held watchlist names, 12-10 closes): NOW hit its ~$82.76 level (79.95) → NO TRADE (FA 8 Pass + TA V4, score −105; watch weekly close > $94.6) · MRVL 145.17 below ~149 but V3 (Lumentum) blocks · near: BKNG 151.58 (≤146), CRM 169.42 (≤163), ADBE 204.02 (≤195) · AVGO printed FQ4 12-09 after its note was priced (refresh candidate).
