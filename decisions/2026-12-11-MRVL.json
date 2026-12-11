@@ -1,0 +1,94 @@
+{
+ "ticker": "MRVL",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: V3 fires (the price implies ~34% FCF growth after SBC vs 14% history). Weighted +20%, 1.87:1. Pending Lumentum all-stock deal (+49% shares) and 46% distributor concentration. A price move alone won't clear V3.",
+ "price": {
+  "value": 153.88,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "semis-ai"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 12,
+   "band": "Pass",
+   "vetoes": [
+    "V3"
+   ]
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "Re-run after FCF inflects (V3) or after LITE financials are read; 2:1 at \u2264 ~$149.",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 185.4,
+  "asymmetry": 1.87,
+  "implied_growth_pct": 33.9,
+  "hist_growth_pct": 14.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 42,
+    "t3": 54,
+    "t5": 64
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 168,
+    "t3": 218,
+    "t5": 285
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 363,
+    "t3": 471,
+    "t5": 632
+   }
+  ]
+ },
+ "thesis": "Real AI-networking/custom-silicon momentum (Q3 revenue +52%, FY28 target > $22B). But FCF after SBC is 8% of revenue. Lumentum merger (4.5 MRVL per LITE, close ~end-2027, break fees up to $5.8B); Goog",
+ "falsifier": "FCF after SBC % of revenue (TTM 8.0%; needs ~15% by FY28).",
+ "invalidation": "n/a (no position). Re-run after FCF inflects (V3) or after LITE financials are read; 2:1 at \u2264 ~$149.",
+ "risks": [
+  "Pending Lumentum merger (dilution, break fees)",
+  "Customer concentration (Distributor A 46%, top 10 = 82%)",
+  "AI-capex cycle; UALink write-down risk"
+ ],
+ "next_review": "2027-03-06",
+ "research_file": "research/2026-12-11-mrvl.md"
+}

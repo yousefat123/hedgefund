@@ -1,0 +1,92 @@
+{
+ "ticker": "DASH",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: a real compounder (organic revenue +23%) but fairly priced: 64x FCF after SBC (1.5% yield), and the price implies ~20% FCF growth. The unmodeled $17B Instacart deal (\u2265 $12.75B cash, no financing condition) adds event risk. Pass price ~$133.",
+ "price": {
+  "value": 166.38,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "fintech-consumer"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 10,
+   "band": "Pass",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "Re-look at \u2264 ~$133, or after Instacart financing terms are known.",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 165.4,
+  "asymmetry": 1.04,
+  "implied_growth_pct": 20.3,
+  "hist_growth_pct": 9.98,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 62,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 162,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 275,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "The 30% drop is multiple compression plus a spending cycle, not a discount. The screen's 8.7% FCF yield was wrong (filed 3.0%, 1.5% after SBC). Deliveroo ($3.7B) closes organic disclosure from Q4-26. ",
+ "falsifier": "TTM FCF margin after SBC (6.3%) must expand toward \u2265 9% by FY27.",
+ "invalidation": "n/a (no position). Re-look at \u2264 ~$133, or after Instacart financing terms are known.",
+ "risks": [
+  "$17B Instacart acquisition (debt-funded, event risk)",
+  "Gig-worker regulation (NYC/Seattle pay rules)",
+  "Competition (Uber Eats, Amazon); correlated with held UBER"
+ ],
+ "next_review": "2027-02-18",
+ "research_file": "research/2026-12-11-dash.md"
+}
