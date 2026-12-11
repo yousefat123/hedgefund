@@ -1,0 +1,92 @@
+{
+ "ticker": "APP",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "research",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE at research: high quality (FA 69\u201373, Buy band; 78% GAAP op margin, 64% FCF margin), but after a +91% rebound off the $228 low, weighted is only $463 vs $437 (+6%), 1.21:1. A genuine bear of $157 (Culper short report, legal overhang). Pass price ~$363.",
+ "price": {
+  "value": 437.0,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "adtech, mcap ~$148B"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 69,
+   "band": "Buy",
+   "vetoes": []
+  },
+  "police": {
+   "pass": null,
+   "score": null,
+   "verified": null
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "valuation re-look at <= ~$363 (not a TA trigger)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 463,
+  "asymmetry": 1.21,
+  "implied_growth_pct": 11.2,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 157,
+    "t3": 191,
+    "t5": 211
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 460,
+    "t3": 579,
+    "t5": 696
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 777,
+    "t3": 983,
+    "t5": 1247
+   }
+  ]
+ },
+ "thesis": "Quality is real; the rebound took away the margin of safety.",
+ "falsifier": "Q4'26 revenue vs the $2,365\u20132,395M guide; any disclosed e-commerce revenue share.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$363.",
+ "risks": [
+  "Short-seller allegations on e-commerce ad quality",
+  "Class actions, derivative suit, children's-data suit",
+  "Platform dependence (Apple/Google)"
+ ],
+ "next_review": "2027-02-15",
+ "research_file": "research/2026-12-11-app.md"
+}

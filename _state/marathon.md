@@ -28,7 +28,7 @@ PM: "keep working from now until 00:00, search for opportunities; if out of toke
 Watchdog: an hourly scheduled task (fresh session) resumes from this file if the last origin commit is > 50 min old. Stop all work at 21:59Z.
 
 ## Queue (session 2)
-- [ ] B6: ADBE, AVGO (both reported 2026-12-09, now outside V3), APP (11-28 screen: 78% op margin, fwd 19)
+- [x] B6: ADBE, AVGO (both reported 2026-12-09, now outside V3), APP (11-28 screen: 78% op margin, fwd 19)
 - [ ] B7: MRVL (reported 12-01; 200 SMA rising), MELI, DASH
 - [ ] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
 - [ ] B9 (held §5): TSLA, SOFI, UBER
@@ -36,3 +36,4 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - Skip: ORCL (earnings ~12-14, V3)
 
 ## Log (session 2)
+- 2026-12-11 B6: ADBE NO TRADE (Police 5/10, TA V4; ≤ ~$181–195) · AVGO NO TRADE (wtd 323 vs 316; ≤ ~$241) · APP NO TRADE (FA 69–73 but +6%, 1.21:1; ≤ ~$363)

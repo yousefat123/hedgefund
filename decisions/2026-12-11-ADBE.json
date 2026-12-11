@@ -1,0 +1,92 @@
+{
+ "ticker": "ADBE",
+ "date": "2026-12-11",
+ "intent": "buy",
+ "decision": "NO TRADE",
+ "decided_by_gate": "police",
+ "sleeve": "3-year",
+ "one_line": "NO TRADE: cheap (price implies FCF after SBC \u22123.5%/yr; ~10x FCF after SBC), but Police 5/10. The 2.35:1 needs a 16x bull that the spec doesn't allow (10x \u2192 1.52:1), organic ARR is decelerating (+7.6% \u2192 +3% guide), and EPS growth is mostly buybacks. TA also vetoes (V4). Re-look at \u2264 ~$181\u2013195 or a Q1 FY27 Creativity stabilization.",
+ "price": {
+  "value": 204.01,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "software, mcap ~$75B"
+  },
+  "fa": {
+   "pass": true,
+   "composite": 64,
+   "band": "Buy on weakness",
+   "vetoes": []
+  },
+  "police": {
+   "pass": false,
+   "score": 5,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": false,
+   "verdict": "NO TRADE",
+   "score": -85,
+   "veto": "V4"
+  },
+  "risk": {
+   "pass": null,
+   "verdict": null,
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "re-look at <= ~$181-195 (valuation) and a close above the falling 200 SMA (~243) for TA",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 273.9,
+  "asymmetry": 2.35,
+  "implied_growth_pct": -3.5,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 129.1,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 286.3,
+    "t3": null,
+    "t5": null
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 393.8,
+    "t3": null,
+    "t5": null
+   }
+  ]
+ },
+ "thesis": "Cheap on cash, but decelerating with no floor in sight; the asymmetry rests on a 16x bull multiple.",
+ "falsifier": "Creativity subscription growth (~flat guide) and organic net new ARR; negative = bear becomes base.",
+ "invalidation": "n/a (no position). Re-open at \u2264 ~$181 (Police) / \u2264 ~$195 (10x bull), or a Q1 FY27 print with Creativity flat/up and positive organic net new ARR.",
+ "risks": [
+  "Gen-AI substitution of creative seats (Canva, Figma, frontier models); organic net new ARR \u221240%+ in Q3 (Wells Fargo est.)",
+  "Buyback-driven EPS; Semrush masks organic growth",
+  "CEO transition, interim CFO"
+ ],
+ "next_review": "2026-12-18",
+ "research_file": "research/2026-12-11-adbe.md"
+}
