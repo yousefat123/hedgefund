@@ -1,0 +1,97 @@
+{
+ "ticker": "MSTR",
+ "date": "2026-12-11",
+ "intent": "review-held",
+ "decision": "EXIT",
+ "decided_by_gate": "all passed",
+ "sleeve": "crypto",
+ "one_line": "EXIT all 22 sh: V2 (interest coverage < 1.5\u00d7) and V4 (+39.6%/yr shares, 3-yr window) verified from EDGAR, plus V6 and V5 literal; FA \u221270 Avoid. On corrected inputs (BTC ~$47.5k) the common trades above NAV on every basis (+6% to +42%), and research's own invalidation #4 is already breached. The sale realizes \u2212$609 (no tax).",
+ "price": {
+  "value": 64.33,
+  "asof": "2026-12-10",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "crypto sleeve (\u00a72 names MSTR); V5 literal pre-profit conflict, 0.41% <= 3%, PM ruling open"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -70,
+   "band": "Avoid",
+   "vetoes": [
+    "V2",
+    "V4",
+    "V5",
+    "V6"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": 7,
+   "verified": "4/7"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE EXIT",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "EXIT all 22 sh (PM executes manually; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 101.77,
+  "asymmetry": 2.91,
+  "implied_growth_pct": null,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 7.55,
+    "t3": 10.05,
+    "t5": 7.93
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 84.9,
+    "t3": 113.01,
+    "t5": 155.2
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 229.73,
+    "t3": 305.77,
+    "t5": 440.68
+   }
+  ]
+ },
+ "thesis": "Levered, dilutive BTC claim with ~0 OCF and a $1.345B/yr burden; at BTC ~$47.5k it trades above NAV on every basis (+6% to +42%). Same BTC view held unlevered in IBIT + wallet.",
+ "falsifier": "NAV/share after claims (pro forma) plus total USD assets (Police; replaces BTC/share).",
+ "invalidation": "Exited. Research's HOLD invalidation #4 (BTC sale > 5,000) already breached (5,552 BTC in Q3-26). Re-entry only via a fresh pipeline: EV/BTC <= 0.85 AND common ATM stopped for a full quarter AND no BTC sold for dividends/buybacks for 2 quarters AND STRC rate <= 12%.",
+ "risks": [
+  "Rate cycle vs preferred franchise (Fed 4.00-4.25%, STRC variable at 12%)",
+  "BTC-sale treadmill (~6,947 BTC sold in 2026; total USD assets -22% in 67 days)",
+  "Put wall + CFO change ($5.91B puttable by 2028-09 vs $4.51B USD assets)"
+ ],
+ "next_review": "2027-02-11",
+ "research_file": "research/2026-12-11-mstr.md"
+}

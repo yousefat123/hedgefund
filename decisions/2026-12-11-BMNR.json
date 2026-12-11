@@ -1,0 +1,98 @@
+{
+ "ticker": "BMNR",
+ "date": "2026-12-11",
+ "intent": "review-held",
+ "decision": "EXIT",
+ "decided_by_gate": "all passed",
+ "sleeve": "crypto",
+ "one_line": "EXIT all 163 sh: V1 (ICFR not effective, 2nd year), V4 (shares +164% in FY26), V6 and V8 fire regardless of the open V5 ruling; FA \u221241 Avoid. The ~14% discount to NAV (12-09 close) is the only HOLD argument and it erodes at ETH-flat (\u22121%/yr). The sale realizes \u2212$4,311 (no tax).",
+ "price": {
+  "value": 12.5,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "crypto sleeve (\u00a72 listed crypto proxy); V5 literal pre-profit conflict, 0.59% <= 3%, PM ruling open"
+  },
+  "fa": {
+   "pass": false,
+   "composite": -41,
+   "band": "Avoid",
+   "vetoes": [
+    "V1",
+    "V4",
+    "V5",
+    "V6",
+    "V8"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": 8,
+   "verified": "5/6"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE EXIT",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "EXIT all 163 sh (PM executes manually; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 18.28,
+  "asymmetry": 2.84,
+  "implied_growth_pct": null,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 3.16,
+    "t3": 4.2,
+    "t5": 3.7
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 15.48,
+    "t3": 20.6,
+    "t5": 25.94
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 39.02,
+    "t3": 51.93,
+    "t5": 67.01
+   }
+  ]
+ },
+ "thesis": "ETH treasury at P/NAV 0.86 (Police NAV $14.52 at ETH $1,448); the discount is rational (fee stack, ICFR, burn, preferred) and erodes at ETH-flat (-1%/yr). ETH kept via wallet + ETHE.",
+ "falsifier": "P/NAV on a verified filed share count; a discount <= 5% (or a premium) with ETH flat removes the only cushion.",
+ "invalidation": "Exited. Re-entry only via a fresh pipeline: P/NAV <= 0.75 on a verified filed share count AND ICFR effective AND no common issuance below NAV for 2 quarters AND the preferred retired from cash flow, not issuance.",
+ "risks": [
+  "ETH beta / treasury unwind (ETH -51% YTD; burn funded by ETH sales or issuance below NAV)",
+  "Governance and fee stack (ICFR not effective 2 years; Ethereum Tower 10-yr consulting, 85% liquidated damages)",
+  "Dilution and capital allocation (+164% shares FY26; $385M preferred buyback at $110 > $359M cash)"
+ ],
+ "next_review": "2027-01-15",
+ "research_file": "research/2026-12-11-bmnr.md"
+}

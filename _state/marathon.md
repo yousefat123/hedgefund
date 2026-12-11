@@ -33,7 +33,7 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - [x] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
 - [x] B9 (held §5): TSLA, SOFI, UBER
 - [x] B10: HOOD, NU, AFRM
-- [ ] B11 (held §5, crypto sleeve; added by watchdog 18:55Z since the queue was empty and the PM asked to keep working to 00:00): BMNR, MSTR (NAV method)
+- [x] B11 (held §5, crypto sleeve; added by watchdog 18:55Z since the queue was empty and the PM asked to keep working to 00:00): BMNR, MSTR (NAV method)
 - Skip: ORCL (earnings ~12-14, V3)
 
 ## Log (session 2)
@@ -43,3 +43,4 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 - 2026-12-11 B9 (held, watchdog-resumed): TSLA EXIT 70 sh (V3+V5, out of sector; Police 7; tax $984–2,724) · SOFI EXIT 500 sh (V4/V6/V7; Police 8; loss −$385) · UBER HOLD no ADD (Police 5; invalidation close < $52; review 2027-02-11)
 - 2026-12-11 B10: HOOD NO TRADE (FA 30, V6; +5.5%, 1.01:1; ≤ ~$62.5) · NU NO TRADE (FA 39, V6; −18%; ≤ ~$8.48) · AFRM NO TRADE (FA 3, V6; −33%; ≤ ~$32)
 - 2026-12-11 16:30Z: session-2 queue complete (watchdog). No queued batches remain.
+- 2026-12-11 B11 (held crypto, watchdog 18:52Z): BMNR EXIT 163 sh (V1/V4/V6/V8; Police 8; loss −$4,311, worth $984 vs 2026 gains if sold by 12-31) · MSTR EXIT 22 sh (V2/V4/V6; Police 7; trades above NAV at BTC ~$47.5k; loss −$609). All held single stocks now have §5 notes (except AMZN/MU already done).
