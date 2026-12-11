@@ -30,7 +30,7 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 ## Queue (session 2)
 - [x] B6: ADBE, AVGO (both reported 2026-12-09, now outside V3), APP (11-28 screen: 78% op margin, fwd 19)
 - [x] B7: MRVL (reported 12-01; 200 SMA rising), MELI, DASH
-- [ ] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
+- [x] B8 (held, possible ADD + §5 notes): NVDA (fwd ~9x), META, MSFT
 - [ ] B9 (held §5): TSLA, SOFI, UBER
 - [ ] B10: HOOD, NU, AFRM
 - Skip: ORCL (earnings ~12-14, V3)
@@ -38,3 +38,4 @@ Watchdog: an hourly scheduled task (fresh session) resumes from this file if the
 ## Log (session 2)
 - 2026-12-11 B6: ADBE NO TRADE (Police 5/10, TA V4; ≤ ~$181–195) · AVGO NO TRADE (wtd 323 vs 316; ≤ ~$241) · APP NO TRADE (FA 69–73 but +6%, 1.21:1; ≤ ~$363)
 - 2026-12-11 B7: MRVL NO TRADE (V3; Lumentum deal) · MELI NO TRADE (V3/V6 on FCF definition; value +45%) · DASH NO TRADE (fair; ≤ ~$133; Instacart risk)
+- 2026-12-11 B8 (held): NVDA EXIT (V1 governance; loss −$2.4k) · META EXIT (Police 7/10; ~flat) · MSFT TRIM 6 of 12 (gain $358, offset by loss pool)

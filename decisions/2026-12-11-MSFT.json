@@ -1,0 +1,94 @@
+{
+ "ticker": "MSFT",
+ "date": "2026-12-11",
+ "intent": "review-held",
+ "decision": "TRIM",
+ "decided_by_gate": "all passed",
+ "sleeve": "core",
+ "one_line": "TRIM 6 of 12 sh, keep a 6-sh core stub: a quality compounder (Azure +48%, 47% op margin, net cash) but expensive on cash. V3 fired on the literal FCF-after-SBC base (by 0.004 pts on FY26; clearly on TTM). Lab HOLD sits only 1.2 pts above SELL, with downside skew. Trim gain ~$358 (~$89 tax, $0 with the loss pool).",
+ "price": {
+  "value": 457.89,
+  "asof": "2026-12-09",
+  "kind": "close"
+ },
+ "gates": {
+  "mandate": {
+   "pass": true,
+   "note": "software-internet"
+  },
+  "fa": {
+   "pass": false,
+   "composite": 3,
+   "band": "Pass",
+   "vetoes": [
+    "V3"
+   ]
+  },
+  "police": {
+   "pass": true,
+   "score": null,
+   "verified": "5/5"
+  },
+  "graphie": {
+   "pass": null,
+   "verdict": null,
+   "score": null,
+   "veto": null
+  },
+  "risk": {
+   "pass": true,
+   "verdict": "APPROVE TRIM 6 of 12 sh",
+   "starter_pct": null,
+   "max_pct": null
+  }
+ },
+ "plan": {
+  "trigger_type": null,
+  "trigger": null,
+  "trigger_text": "TRIM 6 of 12 sh (PM executes manually; no orders prepared)",
+  "expiry": null,
+  "stop": null,
+  "t1": null,
+  "t2": null,
+  "rr": null
+ },
+ "valuation": {
+  "weighted": 371.7,
+  "asymmetry": 0.14,
+  "implied_growth_pct": 21.9,
+  "hist_growth_pct": null,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "weight": 0.25,
+    "value": 219,
+    "t3": 283,
+    "t5": 314
+   },
+   {
+    "name": "Base",
+    "weight": 0.5,
+    "value": 389,
+    "t3": 504,
+    "t5": 617
+   },
+   {
+    "name": "Bull",
+    "weight": 0.25,
+    "value": 491,
+    "t3": 635,
+    "t5": 798
+   }
+  ]
+ },
+ "thesis": "Price is roughly fair on earnings (Method A \u22123%) but rich on cash (FCF yield 1.4% after SBC; Method B \u221234%). Leases not commenced $364.6B (+$35.5B QoQ); finance-lease additions sit outside FCF. OpenAI ~24% stake, 10.8% o",
+ "falsifier": "TTM FCF margin (17.3% pre-SBC) with capex > $50B/quarter.",
+ "invalidation": "For the stub: TTM FCF \u2264 0; Azure cc < 40%; TTM op margin < 42%; commercial RPO down QoQ for 2Q or the OpenAI commitment cut; an FTC complaint or DMA remedy. ADD only if the PM rules V3 pre-SBC AND FQ2 (2027-01-27) shows Azure \u2265 45%, RPO up QoQ, FCF margin \u2265 17%, or price \u2264 ~$397.5.",
+ "risks": [
+  "Capex/lease ramp eroding FCF",
+  "OpenAI concentration (revenue + equity-method)",
+  "Regulatory (FTC, EU DMA)"
+ ],
+ "next_review": "2027-01-29",
+ "research_file": "research/2026-12-11-msft.md"
+}
