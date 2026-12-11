@@ -8,12 +8,12 @@ Assumption: the session-2 queue was complete and the marathon idle since 16:26Z;
 
 ## Stages
 - [x] Research: BMNR (FA −41 Avoid; V1,V4,V5,V6,V8; NAV $14.55 vs $12.27 12-04 close, 0.84x; wtd 18.28 is an ETH call; lean EXIT; loss −$4,349) · MSTR (FA −70 Avoid; V2,V4,V6; NAV $52.24–66.62 vs $64.33 12-10 close; wtd 101.77 is a BTC call; lean EXIT; loss −$609)
-- [ ] Police
-- [ ] Graphie: skip (held actions, as B8/B9) unless research suggests ADD
+- [x] Police: BMNR 8/10 PROCEED on EXIT (TRIM meaningless at ~0.59% of book; price 12-09 close $12.50; NAV $14.52, 0.86x; missed $385M pref buyback auth + Ethereum Tower deal; loss ≈ −$4,311) · MSTR 7/10 PROCEED on EXIT (BTC ~$47.5k → NAV $45.36–60.56, trades ABOVE NAV on every basis; ~6,947 BTC sold Q2–Q3; USD assets −22% in 67 days; loss ≈ −$609)
+- [x] Graphie: skipped (held EXIT actions, as B8/B9)
 - [ ] Risk
 - [ ] Memo
 - [ ] Brain
 - [ ] Commit
 
 ## Next
-Police needs: research/2026-12-11-{bmnr,mstr}.md; re-verify NAV inputs (holdings, share counts, preferreds, prices), EXIT vs TRIM.
+Risk needs: police/2026-12-11-{bmnr,mstr}.md; both EXIT (losses, no 25% tax; loss-pool use before 12-31); crypto sleeve weight after exits (IBIT top-up question).
